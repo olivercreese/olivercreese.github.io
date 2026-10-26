@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OllieEngine #002 | Oliver Creese</title>
+  <meta name="description" content="OllieEngine dev log #002: JSON materials and textures, glTF model loading, lighting, keyframe animation and Bullet physics in my C++ game engine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="../index.html">OLIVER CREESE</a>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="../index.html#projects">Portfolio &#9662;</a>
+          <ul class="dropdown-menu">
+            <li><a href="../projects/uncharted-rally.html">Uncharted Rally</a></li>
+            <li><a href="../projects/ollie-engine.html">OllieEngine</a></li>
+            <li><a href="../projects/spitting-fax.html">Spitting Fax</a></li>
+            <li><a href="../projects/knights-resurrection.html">Knights Resurrection</a></li>
+            <li><a href="../projects/echoes-of-salvation.html">Echoes Of Salvation</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero post-hero" data-num="002">
+      <div class="container">
+        <p class="eyebrow">Dev Log &middot; OllieEngine</p>
+        <h1>OllieEngine #002</h1>
+        <p class="post-info">26 October 2026 <span class="sep">/</span> 4 min read <span class="sep">/</span> Oliver Creese</p>
+      </div>
+    </section>
+
+    <article class="post-body container">
+      <p class="post-lead">
+        Textures, 3D models, lighting, animation and physics. The lonely cube
+        finally has some company.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Assets and Materials</h2>
+      <p>
+        Up until now everything was hard-coded, so the first job was getting
+        assets out of the code and into files. I have added a small file system
+        that finds the assets folder next to the executable, and materials are
+        now JSON files that point at a vertex shader, a fragment shader and any
+        textures they need. Textures are loaded with stb_image and go through a
+        texture manager that caches them by path, so if two objects use the same
+        texture it only gets loaded once. The test cube is now a proper brick
+        cube with UVs instead of a flat colour.
+      </p>
+
+      <h2>Loading Models with glTF</h2>
+      <p>
+        I'm using cgltf to read glTF files. My first version could only load a
+        single mesh, which was enough to get Suzanne the Blender monkey on
+        screen, but real models are made of lots of parts. I rewrote it so that
+        loading a glTF rebuilds the file's whole node tree as GameObjects: one
+        object per node with its own transform, a mesh component for every
+        primitive, and a material using the model's base colour texture. Since
+        it's all just GameObjects, the rest of the engine doesn't need to know a
+        model was loaded at all. To really put it through its paces I loaded a
+        Sten gun from Sketchfab, which has 71 nodes and 31 meshes, and parented
+        it to the camera as a first-person viewmodel.
+      </p>
+
+      <h2>Lighting</h2>
+      <p>
+        There is now a light component that can be attached to any object, and
+        it takes its position from whatever it's attached to. The shader works
+        out diffuse lighting from the angle between a surface's normal and the
+        direction to the light, so faces pointing at the light are brightest. On
+        top of that is Phong specular, which reflects the light direction off
+        the surface and compares it with the direction to the camera to get
+        those shiny highlights. This meant adding normals to the vertex layout,
+        the glTF loader and the cube, and passing the camera's position to the
+        shader every frame.
+      </p>
+
+      <h2>Animation</h2>
+      <p>
+        The loader now also reads any animations in the glTF file. Each
+        animation becomes a clip made up of tracks, one per node, holding the
+        position, rotation and scale keyframes. The animation component plays a
+        clip by finding the two keyframes either side of the current time and
+        blending between them: a straight linear blend for position and scale,
+        and slerp for rotation, so the quaternion work from last time paid off
+        here. I also added a way to find a child object by name and switch
+        objects on and off, which let me hide the gun's bullet and muzzle flash
+        parts and play its shoot animation.
+      </p>
+
+      <h2>Physics with Bullet</h2>
+      <p>
+        Rather than write a physics engine from scratch as well, I have
+        integrated Bullet. A physics manager owns the Bullet world, applies
+        gravity and steps the simulation at a fixed 60Hz each frame. On top of
+        that I made box, sphere and capsule colliders, and rigid bodies that can
+        be static, dynamic or kinematic. A physics component ties a rigid body
+        to a GameObject and copies the simulated position and rotation back to
+        it every frame, so a dynamic object just moves on its own. To make that
+        work I gave components an Init function that runs as soon as they're
+        added to an object, which is when the body gets registered with the
+        world. The test scene now has a brick floor and a tilted box that falls
+        and lands on it, which is far more satisfying than it should be.
+      </p>
+
+      <h2>Struggles</h2>
+      <p>
+        Getting Bullet into the build took some work. Its CMake files ask for a
+        minimum version so old that CMake 4 refuses to build them, so I had to
+        set a policy override before adding it to the project. Bullet also
+        builds with a different version of the C++ runtime than the engine
+        does by default, which stops the two from linking together. I fixed
+        that in my local build settings, but it isn't in the CMake files yet,
+        so a fresh clone would hit the same problem.
+      </p>
+
+      <h2>Current Issues</h2>
+      <p>
+        The biggest one is that I committed the entire Bullet release: 343 MB
+        across about 7,600 files, when the build only needs the 9.5 MB source
+        folder. Every clone of the repo now carries all of that, so I need to
+        strip it down or pull Bullet in a different way. Physics also only syncs
+        in one direction. Static and kinematic bodies are placed once and never
+        follow their GameObject again, colliders ignore the object's scale, and
+        a dynamic body writes its world position into the object's local
+        position, which breaks as soon as it has a parent. Finally, the physics
+        reads the last full 60Hz step rather than interpolating between steps,
+        so on a high refresh rate monitor the falling box moves in visible
+        little jumps.
+      </p>
+
+      <h2>What's Next?</h2>
+      <p>
+        Next up is making the gun actually fire on a left click with its muzzle
+        flash, spawning physics boxes at the press of a key, and fixing the
+        physics issues above before the engine grows any further. The code is
+        all on
+        <a href="https://github.com/olivercreese/OllieEngine" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+    </article>
+
+    <div class="container project-nav">
+      <a class="btn btn-ghost" href="../blog.html">&larr; All posts</a>
+      <a class="btn btn-ghost" href="ollie-engine-001.html">Older: OllieEngine #001 &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Oliver Creese. Built by hand with HTML &amp; CSS.</p>
+      <div class="footer-links">
+        <a href="https://github.com/olivercreese" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://uk.linkedin.com/in/oliver-creese-88675a2ab" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:olicreese@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

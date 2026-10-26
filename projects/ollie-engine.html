@@ -47,7 +47,8 @@
           My own game engine, built from scratch in C++ on top of OpenGL. It's a
           personal project to really understand what goes on underneath the engines
           I use every day: the game loop, the render pipeline, the scene graph and
-          all the maths that holds it together.
+          all the maths that holds it together. It can now load, light and animate
+          3D models, and runs rigid-body physics through Bullet.
         </p>
 
         <img class="project-hero-img contain" src="../assets/images/projects/ollie-engine/ollie-engine-logo.jpg"
@@ -68,7 +69,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">Libraries</span>
-            <span class="meta-value">GLFW, GLEW, GLM</span>
+            <span class="meta-value">GLFW, GLEW, GLM, cgltf, Bullet</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">Status</span>
@@ -89,11 +90,14 @@
         <p class="section-intro">What the engine can do so far.</p>
         <ul class="feature-list">
           <li>Engine library and game executable kept separate, with games plugging in through an Application interface</li>
-          <li>Game loop with delta time, plus keyboard and mouse input handled through GLFW callbacks</li>
-          <li>Render queue of draw commands, with meshes built from a data-driven vertex layout and shaders that report compile errors</li>
-          <li>Scene graph of GameObjects with parent/child transforms composed through the hierarchy</li>
-          <li>Component system with its own type IDs instead of C++ RTTI</li>
+          <li>Scene graph of GameObjects with parent/child transforms, and a component system with its own type IDs instead of C++ RTTI</li>
+          <li>Render queue of draw commands, with JSON materials, shaders and textures loaded from an assets folder</li>
+          <li>glTF model loading that rebuilds a model's whole node tree as GameObjects, tested on a 71-node Sketchfab model</li>
+          <li>Point lights with diffuse and Phong specular shading</li>
+          <li>Keyframe animation from glTF files, blending position and scale linearly and rotation with slerp</li>
+          <li>Rigid-body physics through Bullet, with box, sphere and capsule colliders and static, dynamic or kinematic bodies</li>
           <li>Quaternion-based rotation and a free-fly camera with mouse look and WASD movement</li>
+          <li>Game loop with delta time, plus keyboard and mouse input handled through GLFW callbacks</li>
         </ul>
       </div>
     </section>
@@ -114,6 +118,12 @@
             hierarchies, so a camera is just a GameObject with a camera component
             and a player controller attached.
           </p>
+          <p>
+            Assets live outside the code: materials are <strong>JSON</strong> files
+            that point at shaders and textures, and a loaded glTF model is made of
+            ordinary GameObjects, so the rest of the engine doesn't need to know
+            where they came from.
+          </p>
         </div>
         <div>
           <h3>Development Challenges</h3>
@@ -124,10 +134,15 @@
             drift doesn't build up.
           </p>
           <p>
+            Getting <strong>Bullet</strong> into the build took some work: its CMake
+            files are too old for CMake 4 without a policy override, and it builds
+            with a different C++ runtime than the engine by default, which stops the
+            two from linking.
+          </p>
+          <p>
             Some bugs only show up later. The index buffer was being sized with
             <strong>sizeof(float)</strong> instead of <strong>sizeof(uint32_t)</strong>
-            and only worked because both are 4 bytes, and the mouse look was scaled by
-            delta time, so it turned faster or slower depending on the frame rate.
+            and only worked because both are 4 bytes.
           </p>
         </div>
       </div>
@@ -138,11 +153,11 @@
         <h2 class="section-title">The Frame Loop</h2>
         <p class="section-intro">What the engine does every frame.</p>
         <ol class="loop-steps">
-          <li>Poll window and input events from GLFW</li>
-          <li>Work out delta time since the last frame</li>
-          <li>Update the game and scene, with components submitting draw commands</li>
-          <li>Build the view and projection matrices from the main camera</li>
-          <li>Draw everything in the render queue, then swap buffers</li>
+          <li>Poll window and input events from GLFW, and work out delta time</li>
+          <li>Step the Bullet physics world at a fixed 60Hz</li>
+          <li>Update the game and scene, with physics, animation and mesh components running</li>
+          <li>Gather the main camera's matrices and the scene's lights</li>
+          <li>Draw everything in the render queue with lighting, then swap buffers</li>
         </ol>
       </div>
     </section>
@@ -151,8 +166,9 @@
       <div class="container">
         <h2 class="section-title">Dev Blog</h2>
         <p class="section-intro">
-          I'm writing dev logs as the engine grows, starting with
-          <a href="../blog/ollie-engine-001.html">OllieEngine #001</a>.
+          I'm writing dev logs as the engine grows. Start with
+          <a href="../blog/ollie-engine-001.html">OllieEngine #001</a>, or catch up
+          with the latest in <a href="../blog/ollie-engine-002.html">OllieEngine #002</a>.
         </p>
       </div>
     </section>
