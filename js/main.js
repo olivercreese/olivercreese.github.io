@@ -19,11 +19,44 @@ if (explorer && explorerToggle) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setExplorer(false); });
 }
 
-// Status bar: show the "line" you've scrolled to, like an editor cursor.
+// Solution Explorer search: hide files that don't match, and open
+// any folder that holds a match.
+const treeSearch = document.querySelector(".tw-search input");
+if (treeSearch) {
+  const items = Array.from(document.querySelectorAll(".tree a")).map((a) => a.closest("li"));
+  const folders = Array.from(document.querySelectorAll(".tree details"));
+  const wasOpen = folders.map((d) => d.open);
+  treeSearch.addEventListener("input", () => {
+    const q = treeSearch.value.trim().toLowerCase();
+    items.forEach((li) => { li.hidden = q !== "" && !li.textContent.toLowerCase().includes(q); });
+    folders.forEach((d, i) => {
+      const li = d.closest("li");
+      const anyShown = d.querySelector(".tree a") && Array.from(d.querySelectorAll("a")).some((a) => !a.closest("li").hidden);
+      if (li) li.hidden = q !== "" && !anyShown;
+      d.open = q === "" ? wasOpen[i] : anyShown;
+    });
+  });
+}
+
+// Line-number gutter down the left of the editor, plus the status bar
+// "Ln" that follows your scroll like an editor cursor.
+const LINE_HEIGHT = 27; // matches .gutter line-height in the CSS
+const gutter = document.querySelector(".gutter");
+if (gutter) {
+  const fill = () => {
+    const lines = Math.ceil(gutter.parentElement.offsetHeight / LINE_HEIGHT);
+    let text = "";
+    for (let i = 1; i <= lines; i++) text += i + "\n";
+    gutter.textContent = text;
+  };
+  fill();
+  window.addEventListener("load", fill);
+  window.addEventListener("resize", fill);
+}
+
 const statusPos = document.querySelector(".statusbar .pos");
 if (statusPos) {
-  const lineHeight = 27; // roughly one line of body text
-  const update = () => { statusPos.textContent = `Ln ${Math.floor(window.scrollY / lineHeight) + 1}, Col 1`; };
+  const update = () => { statusPos.textContent = `Ln ${Math.floor(window.scrollY / LINE_HEIGHT) + 1}`; };
   window.addEventListener("scroll", update, { passive: true });
   update();
 }

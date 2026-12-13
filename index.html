@@ -7,68 +7,60 @@
   <meta name="description" content="Portfolio of Oliver Creese, a C++ engine and simulation programmer building the systems games run on: renderers, scene graphs, physics and vehicle simulation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cascadia+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="ide">
 
-  <header class="titlebar">
-    <button class="explorer-toggle" aria-label="Show files" aria-controls="explorer" aria-expanded="false">&#9776;</button>
-    <span class="logo" aria-hidden="true">OC</span>
-    <a class="sln" href="index.html">OliverCreese.sln</a>
-    <span class="branch">main</span>
-    <ul class="menus">
-      <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#skills">Skills</a></li>
-      <li><a href="blog.html">DevLogs</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <a class="run" href="https://github.com/olivercreese" target="_blank" rel="noopener">GitHub</a>
+  <header class="vs-top">
+    <div class="menubar">
+      <span class="logo" aria-hidden="true">OC</span>
+      <ul class="menus">
+        <li><a href="index.html">File</a></li>
+        <li class="opt"><span>Edit</span></li>
+        <li><a href="blog.html">View</a></li>
+        <li><a href="https://github.com/olivercreese" target="_blank" rel="noopener">Git</a></li>
+        <li><a href="index.html#projects">Project</a></li>
+        <li class="opt"><span>Build</span></li>
+        <li class="opt"><span>Debug</span></li>
+        <li class="opt"><span>Test</span></li>
+        <li class="opt"><span>Analyze</span></li>
+        <li><a href="index.html#skills">Tools</a></li>
+        <li class="opt"><span>Extensions</span></li>
+        <li class="opt"><span>Window</span></li>
+        <li><a href="index.html#contact">Help</a></li>
+      </ul>
+      <span class="vs-search" aria-hidden="true">Search (Ctrl+Q)</span>
+      <a class="sln-badge" href="index.html">OliverCreese</a>
+      <button class="explorer-toggle" aria-label="Solution Explorer" aria-controls="explorer" aria-expanded="false">&#9776;</button>
+    </div>
+    <div class="toolbar">
+      <span class="grip" aria-hidden="true"></span>
+      <span class="tb" aria-hidden="true">&#9664;</span><span class="tb" aria-hidden="true">&#9654;</span>
+      <span class="sep opt" aria-hidden="true"></span>
+      <span class="combo opt" aria-hidden="true">Release</span>
+      <span class="combo opt" aria-hidden="true">x64</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="start" href="https://github.com/olivercreese" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
   </header>
 
   <div class="workbench">
-    <aside class="explorer" id="explorer" aria-label="Site navigation">
-      <p class="pane-head"><span>Solution Explorer</span><span>5 projects</span></p>
-      <details open>
-        <summary style="--d:0"><span class="sol">Solution</span> OliverCreese</summary>
-        <ul>
-            <li><a href="index.html" style="--d:1" aria-current="page"><span class="ft md">MD</span>README.md</a></li>
-            <li><details open><summary style="--d:1">Engine &amp; Systems</summary><ul>
-              <li><a href="projects/ollie-engine.html" style="--d:2"><span class="ft cpp">C++</span>OllieEngine.cpp</a></li>
-              <li><a href="projects/uncharted-rally.html" style="--d:2"><span class="ft cpp">C++</span>UnchartedRally.cpp</a></li>
-            </ul></details></li>
-            <li><details open><summary style="--d:1">Game Projects</summary><ul>
-              <li><a href="projects/spitting-fax.html" style="--d:2"><span class="ft cs">C#</span>SpittingFax.cs</a></li>
-              <li><a href="projects/knights-resurrection.html" style="--d:2"><span class="ft cpp">C++</span>KnightsResurrection.cpp</a></li>
-              <li><a href="projects/echoes-of-salvation.html" style="--d:2"><span class="ft cpp">C++</span>EchoesOfSalvation.cpp</a></li>
-            </ul></details></li>
-            <li><details><summary style="--d:1">DevLogs</summary><ul>
-              <li><a href="blog.html" style="--d:2"><span class="ft md">MD</span>index.md</a></li>
-              <li><a href="blog/ollie-engine-002.html" style="--d:2"><span class="ft md">MD</span>OllieEngine_002.md</a></li>
-              <li><a href="blog/ollie-engine-001.html" style="--d:2"><span class="ft md">MD</span>OllieEngine_001.md</a></li>
-              <li><a href="blog/uncharted-rally-008.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_008.md</a></li>
-              <li><a href="blog/uncharted-rally-007.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_007.md</a></li>
-              <li><a href="blog/uncharted-rally-0006.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0006.md</a></li>
-              <li><a href="blog/uncharted-rally-devlog-0005.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0005.md</a></li>
-              <li><a href="blog/dev-log-0004-uncharted-rally-2.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0004.md</a></li>
-            </ul></details></li>
-            <li><a href="index.html#skills" style="--d:1"><span class="ft h">H</span>Skills.h</a></li>
-            <li><a href="index.html#contact" style="--d:1"><span class="ft json">{}</span>Contact.json</a></li>
-        </ul>
-      </details>
-    </aside>
     <div class="editor">
-      <div class="tabs"><span class="tab active"><span class="ft md">MD</span>README.md</span></div>
-      <p class="crumbs"><span>OliverCreese</span><span>README.md</span></p>
+      <div class="doc-tabs"><span class="doc-tab active"><span class="ic md">M</span>README.md<span class="pin" aria-hidden="true">&#128392;&#xFE0E;</span><span class="x" aria-hidden="true">&#10005;</span></span></div>
+      <p class="navbar"><span><i class="ico p"></i>OliverCreese</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>README</span></p>
+      <div class="code-area">
+        <div class="gutter" aria-hidden="true"></div>
 
   <main>
 
     <!-- ============ README (hero) ============ -->
-    <!-- The build panel lines appear one after another; style="--i:N" sets the order. -->
+    <!-- The Output window lines appear one after another; style="--i:N" sets the order.
+         The file names in it are decorative. -->
     <section class="readme" id="top">
       <div class="container readme-grid">
         <div>
-          <p class="who">Oliver Creese &middot; C++ Engine &amp; Simulation Programmer</p>
+          <p class="who">// Oliver Creese &middot; C++ Engine &amp; Simulation Programmer</p>
           <h1>I build the systems games run on.</h1>
           <p class="lede">
             Renderers, scene graphs, physics and vehicle simulation, written in C++.
@@ -78,21 +70,25 @@
           </p>
           <div class="actions">
             <a class="btn btn-solid" href="#projects">View my work</a>
-            <a class="btn btn-ghost" href="#skills">Skills.h</a>
+            <a class="btn btn-ghost" href="#skills">Open Skills.h</a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
 
-        <div class="console" aria-hidden="true">
-          <div class="console-head"><span class="on">Build</span><span>Terminal</span><span>Problems 0</span></div>
+        <div class="output" aria-hidden="true">
+          <p class="tw-title"><span>Output</span><span class="icons">&#9662; &#9633; &#10005;</span></p>
+          <p class="output-from">Show output from: <span class="combo">Build</span></p>
           <ol>
-            <li style="--i:0"><span class="cmd">&gt; cmake --build . --target OllieEngine</span></li>
-            <li style="--i:1"><span class="dim">[1/4]</span> Renderer: OpenGL 3.3 core ...... <span class="pass">ok</span></li>
-            <li style="--i:2"><span class="dim">[2/4]</span> Scene graph + components ....... <span class="pass">ok</span></li>
-            <li style="--i:3"><span class="dim">[3/4]</span> Physics: Bullet @ 60Hz fixed ... <span class="pass">ok</span></li>
-            <li style="--i:4"><span class="dim">[4/4]</span> Vehicle sim: Chaos wheels ...... <span class="pass">ok</span></li>
-            <li style="--i:5"><span class="pass">Build succeeded</span> <span class="dim">0 errors, 0 warnings</span></li>
-            <li style="--i:6"><span class="cmd">&gt; open README.md</span></li>
+            <li style="--i:0">Build started...</li>
+            <li style="--i:1">1&gt;------ Build started: Project: OllieEngine, Configuration: Release x64 ------</li>
+            <li style="--i:2">1&gt;Renderer.cpp  <span class="dim">// OpenGL 3.3 core</span></li>
+            <li style="--i:3">1&gt;Scene.cpp  <span class="dim">// scene graph + components</span></li>
+            <li style="--i:4">1&gt;Physics.cpp  <span class="dim">// Bullet, fixed 60Hz step</span></li>
+            <li style="--i:5">1&gt;OllieEngine.vcxproj -&gt; <span class="ok">Release\OllieEngine.lib</span></li>
+            <li style="--i:6">2&gt;------ Build started: Project: UnchartedRally, Configuration: Development Win64 ------</li>
+            <li style="--i:7">2&gt;TerrainChunks.cpp  <span class="dim">// queued procedural terrain</span></li>
+            <li style="--i:8">2&gt;VehicleTraction.cpp  <span class="dim">// per-wheel friction</span></li>
+            <li style="--i:9"><span class="ok">========== Build: 2 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========</span></li>
           </ol>
         </div>
       </div>
@@ -103,7 +99,7 @@
          matching card below: date, title, teaser and link. -->
     <section id="news" class="news">
       <div class="container">
-        <p class="file-label"><span class="ft md">MD</span>CHANGELOG.md</p>
+        <p class="file-label"><span class="ic md">M</span>CHANGELOG.md</p>
         <h2 class="section-title">Latest News</h2>
         <p class="section-intro">What I've been working on most recently.</p>
 
@@ -139,7 +135,7 @@
     <!-- ============ Projects ============ -->
     <section id="projects">
       <div class="container">
-        <p class="file-label"><span class="ft dir">&#9662;</span>Engine &amp; Systems/</p>
+        <p class="file-label"><span class="ic dir sol"></span>Engine &amp; Systems</p>
         <h2 class="section-title">Engine &amp; Systems Work</h2>
         <p class="section-intro">The projects where I'm building the systems myself, each written up as an engineering case study.</p>
 
@@ -149,7 +145,7 @@
           <a class="project-card" href="projects/ollie-engine.html">
             <img class="contain" src="assets/images/projects/ollie-engine/ollie-engine-logo.jpg" alt="The OllieEngine logo" />
             <div class="body">
-              <span class="fname">OllieEngine.cpp</span>
+              <span class="fname"><span class="ic cpp">++</span>OllieEngine</span>
               <h3>OllieEngine</h3>
               <p>A game engine from scratch: OpenGL renderer, scene graph and components, glTF assets, animation and Bullet physics.</p>
               <ul class="tags"><li>C++17</li><li>OpenGL 3.3</li><li>Bullet</li><li>In development</li></ul>
@@ -158,7 +154,7 @@
           <a class="project-card" href="projects/uncharted-rally.html">
             <img src="assets/images/projects/uncharted-rally/InGame.png" alt="Procedurally generated rally stage in Uncharted Rally" />
             <div class="body">
-              <span class="fname">UnchartedRally.cpp</span>
+              <span class="fname"><span class="ic cpp">++</span>UnchartedRally</span>
               <h3>Uncharted Rally</h3>
               <p>Runtime terrain and track generation feeding a per-wheel vehicle simulation, so every stage is new and every surface drives differently.</p>
               <ul class="tags"><li>Unreal C++</li><li>Chaos Vehicle</li><li>Procedural</li><li>In development</li></ul>
@@ -168,7 +164,7 @@
 
         <!-- Game projects: smaller strip under the systems work. To add one,
              copy a .game-chip link below. -->
-        <p class="file-label strip-title"><span class="ft dir">&#9662;</span>Game Projects/</p>
+        <p class="file-label strip-title"><span class="ic dir sol"></span>Game Projects</p>
         <h3 class="strip-h">Game projects</h3>
         <p class="strip-intro">Team and jam games where I built gameplay, combat and physics systems.</p>
         <div class="game-strip">
@@ -201,7 +197,7 @@
     <!-- Skills.h: each #include line is one skill. Copy a line to add one. -->
     <section id="skills">
       <div class="container">
-        <p class="file-label"><span class="ft h">H</span>Skills.h</p>
+        <p class="file-label"><span class="ic h">h</span>Skills.h</p>
         <h2 class="section-title">Skills</h2>
         <p class="section-intro">The tools I use, most used first.</p>
         <pre class="code"><code><span class="l"><span class="co">// Skills.h : what I reach for, most used first</span></span><span class="l"><span class="pp">#pragma once</span></span><span class="l"> </span><span class="l"><span class="pp">#include</span> <span class="st">&lt;cpp17&gt;</span>        <span class="co">// <a href="projects/ollie-engine.html">OllieEngine</a> from scratch, Unreal C++, smart pointers, multithreaded chunk loading</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;opengl&gt;</span>       <span class="co">// 3.3 core renderer: render queue, materials, custom shaders, terrain tessellation, shadow mapping, water, particle clouds</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;unreal&gt;</span>       <span class="co">// <a href="projects/uncharted-rally.html">procedural terrain</a>, mesh baking + RVTs, Chaos vehicle sim, AI drivers, delegates &amp; interfaces</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;bullet&gt;</span>       <span class="co">// rigid bodies &amp; colliders in OllieEngine, fixed 60Hz step</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;unity&gt;</span>        <span class="co">// C#, Netcode for GameObjects, replicated active ragdolls, NavMesh AI, game jam winner</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;git&gt;</span>          <span class="co">// every project, branching workflows on team projects</span></span><span class="l"><span class="pp">#include</span> <span class="st">&lt;maya&gt;</span>         <span class="co">// game-ready modelling, UVs, basic rigging, animation export</span></span><span class="l"> </span><span class="l"><span class="kw">namespace</span> <span class="ty">oliver</span> {</span><span class="l">    <span class="kw">constexpr auto</span> focus = <span class="st">"engine &amp; simulation programming"</span>;</span><span class="l">    <span class="kw">constexpr</span> <span class="ty">std::array</span> languages = { <span class="st">"C++"</span>, <span class="st">"C#"</span>, <span class="st">"GLSL"</span> };</span><span class="l">}</span></code></pre>
@@ -211,7 +207,7 @@
     <!-- ============ Contact ============ -->
     <section id="contact">
       <div class="container">
-        <p class="file-label"><span class="ft json">{}</span>Contact.json</p>
+        <p class="file-label"><span class="ic json">{}</span>Contact.json</p>
         <h2 class="section-title">Get In Touch</h2>
         <p class="section-intro">
           Want to talk about a project, a role, or just games? Reach me through any
@@ -251,13 +247,52 @@
     </div>
   </footer>
 
+      </div>
     </div>
+    <aside class="explorer" id="explorer" aria-label="Solution Explorer">
+      <p class="tw-title"><span>Solution Explorer</span><span class="icons" aria-hidden="true">&#9662; &#9633; &#10005;</span></p>
+      <p class="tw-tools" aria-hidden="true"><span>&#9664;</span><span>&#9654;</span><span>&#8962;</span><span>&#8635;</span><span>&#9783;</span></p>
+      <p class="tw-search"><input type="search" placeholder="Search Solution Explorer (Ctrl+;)" aria-label="Search pages" /></p>
+      <nav class="tree">
+        <details open>
+          <summary style="--d:0"><span class="ic sln">SL</span>Solution 'OliverCreese' (5 of 5 projects)</summary>
+          <ul>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Solution Items</summary><ul>
+            <li><a href="index.html" style="--d:2" aria-current="page"><span class="ic md">M</span>README.md</a></li>
+            <li><a href="index.html#skills" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
+            <li><a href="index.html#contact" style="--d:2"><span class="ic json">{}</span>Contact.json</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Engine &amp; Systems</summary><ul>
+            <li><a href="projects/ollie-engine.html" style="--d:2" class="startup"><span class="ic cpp">++</span>OllieEngine</a></li>
+            <li><a href="projects/uncharted-rally.html" style="--d:2"><span class="ic cpp">++</span>UnchartedRally</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Game Projects</summary><ul>
+            <li><a href="projects/spitting-fax.html" style="--d:2"><span class="ic cs">C#</span>SpittingFax</a></li>
+            <li><a href="projects/knights-resurrection.html" style="--d:2"><span class="ic cpp">++</span>KnightsResurrection</a></li>
+            <li><a href="projects/echoes-of-salvation.html" style="--d:2"><span class="ic cpp">++</span>EchoesOfSalvation</a></li>
+          </ul></details></li>
+          <li><details><summary style="--d:1"><span class="ic dir sol"></span>DevLogs</summary><ul>
+            <li><a href="blog.html" style="--d:2"><span class="ic md">M</span>index.md</a></li>
+            <li><a href="blog/ollie-engine-002.html" style="--d:2"><span class="ic md">M</span>OllieEngine_002.md</a></li>
+            <li><a href="blog/ollie-engine-001.html" style="--d:2"><span class="ic md">M</span>OllieEngine_001.md</a></li>
+            <li><a href="blog/uncharted-rally-008.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_008.md</a></li>
+            <li><a href="blog/uncharted-rally-007.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_007.md</a></li>
+            <li><a href="blog/uncharted-rally-0006.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0006.md</a></li>
+            <li><a href="blog/uncharted-rally-devlog-0005.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0005.md</a></li>
+            <li><a href="blog/dev-log-0004-uncharted-rally-2.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0004.md</a></li>
+          </ul></details></li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
   </div>
 
   <div class="statusbar">
-    <span class="ok">Build succeeded</span>
-    <span class="hide-sm">main</span>
-    <span class="right"><span class="pos">Ln 1, Col 1</span><span class="hide-sm">UTF-8</span><span>Markdown</span></span>
+    <span>Ready</span>
+    <span class="right">
+      <span class="pos">Ln 1</span><span>Col 1</span><span class="hide-sm">SPC</span><span class="hide-sm">CRLF</span>
+      <span class="hide-sm">&#8593; 0</span><span>&#9095; main</span><span class="hide-sm">OliverCreese</span>
+    </span>
   </div>
 
   <script src="js/main.js"></script>
