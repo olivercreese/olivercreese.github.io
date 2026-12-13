@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oliver Creese | Game Programmer</title>
-  <meta name="description" content="Portfolio of Oliver Creese, a game programmer building games from the ground up in Unreal Engine, Unity and C++." />
+  <title>Oliver Creese | C++ Engine &amp; Simulation Programmer</title>
+  <meta name="description" content="Portfolio of Oliver Creese, a C++ engine and simulation programmer building the systems games run on: renderers, scene graphs, physics and vehicle simulation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
@@ -23,8 +23,8 @@
         <li class="dropdown">
           <a href="index.html#projects">Portfolio &#9662;</a>
           <ul class="dropdown-menu">
-            <li><a href="projects/uncharted-rally.html">Uncharted Rally</a></li>
             <li><a href="projects/ollie-engine.html">OllieEngine</a></li>
+            <li><a href="projects/uncharted-rally.html">Uncharted Rally</a></li>
             <li><a href="projects/spitting-fax.html">Spitting Fax</a></li>
             <li><a href="projects/knights-resurrection.html">Knights Resurrection</a></li>
             <li><a href="projects/echoes-of-salvation.html">Echoes Of Salvation</a></li>
@@ -48,11 +48,11 @@
           <div class="crt">
             <div class="crt-screen">
               <ul class="boot" aria-hidden="true">
-                <li class="boot-line" style="--i:0">OC-BIOS v4.2  (C) Creese Systems</li>
-                <li class="boot-line" style="--i:1">Memory test ............ 640K <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:2">Loading UNREAL.SYS ..... <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:3">Loading UNITY.SYS ...... <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:4">Mounting /engine ....... <span class="ok">OK</span></li>
+                <li class="boot-line" style="--i:0">OllieEngine v0.2  (C) Creese Systems</li>
+                <li class="boot-line" style="--i:1">Renderer: OpenGL 3.3 core .... <span class="ok">OK</span></li>
+                <li class="boot-line" style="--i:2">Scene graph + components ..... <span class="ok">OK</span></li>
+                <li class="boot-line" style="--i:3">Physics: Bullet @ 60Hz fixed . <span class="ok">OK</span></li>
+                <li class="boot-line" style="--i:4">Vehicle sim: Chaos wheels .... <span class="ok">OK</span></li>
               </ul>
 
 <pre class="ascii-logo wide boot-line" style="--i:5" aria-hidden="true">   ____  __    _____    ____________     __________  _________________ ______
@@ -71,62 +71,40 @@
 / /___/ _, _/ /___/ /___ ___/ / /___
 \____/_/ |_/_____/_____//____/_____/</pre>
 
-              <p class="eyebrow boot-line" style="--i:6">Game Programmer</p>
-              <h1 class="boot-line" style="--i:7"><span class="sr-only">Oliver Creese: </span>Building games from the ground up.</h1>
+              <p class="eyebrow boot-line" style="--i:6">C++ Engine &amp; Simulation Programmer</p>
+              <h1 class="boot-line" style="--i:7"><span class="sr-only">Oliver Creese: </span>I build the systems games run on.</h1>
               <p class="tagline boot-line" style="--i:8">
-                I write the code that makes games tick, from the way a car bites
-                into gravel to the engine systems running underneath. I love finding
-                creative solutions to awkward problems and sweating the small details
-                players feel but never notice.
+                Renderers, scene graphs, physics and vehicle simulation, written in
+                C++. Right now I'm building my own engine from scratch and a
+                procedurally generated rally sim, and what I care about most is the
+                code underneath: how it's structured, what it costs, and why.
               </p>
               <p class="prompt boot-line" style="--i:9" aria-hidden="true">C:\OLIVER&gt; run portfolio.exe <span class="cursor"></span></p>
               <div class="hero-actions boot-line" style="--i:10">
                 <a class="term-btn primary" href="#skills" aria-controls="skills" aria-expanded="false">Skills</a>
-                <a class="term-btn" href="#projects">View my work</a>
+                <a class="term-btn" href="#projects">View my systems work</a>
                 <a class="term-btn" href="#contact">Get in touch</a>
               </div>
               <!-- Skills: a file manager that "runs" on the screen when the Skills
                    button is pressed. To add a skill, add a button to the list and a
                    matching .skill-file (same data-skill name) to the view. -->
               <div class="skills-term" id="skills">
-                <p class="prompt" style="--j:0"><span class="dim">C:\OLIVER&gt;</span> cd skills</p>
+                <p class="prompt" style="--j:0"><span class="dim">C:\OLIVER&gt;</span> cd include</p>
                 <div class="panes" style="--j:1">
                   <div class="pane-list">
-                    <p class="pane-title">C:\OLIVER\SKILLS</p>
+                    <p class="pane-title">C:\OLIVER\INCLUDE</p>
                     <ul>
-                      <li><button type="button" data-skill="unreal" aria-controls="skill-view"><span>UNREAL</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="unity" aria-controls="skill-view"><span>UNITY</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="cpp" aria-controls="skill-view"><span>CPP</span><span class="ext">SYS</span></button></li>
-                      <li><button type="button" data-skill="opengl" aria-controls="skill-view"><span>OPENGL</span><span class="ext">DLL</span></button></li>
-                      <li><button type="button" data-skill="maya" aria-controls="skill-view"><span>MAYA</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="git" aria-controls="skill-view"><span>GIT</span><span class="ext">BAT</span></button></li>
+                      <li><button type="button" data-skill="cpp" aria-controls="skill-view"><span>CPP</span><span class="ext">H</span></button></li>
+                      <li><button type="button" data-skill="opengl" aria-controls="skill-view"><span>OPENGL</span><span class="ext">H</span></button></li>
+                      <li><button type="button" data-skill="unreal" aria-controls="skill-view"><span>UNREAL</span><span class="ext">H</span></button></li>
+                      <li><button type="button" data-skill="unity" aria-controls="skill-view"><span>UNITY</span><span class="ext">CS</span></button></li>
+                      <li><button type="button" data-skill="git" aria-controls="skill-view"><span>GIT</span><span class="ext">SH</span></button></li>
+                      <li><button type="button" data-skill="maya" aria-controls="skill-view"><span>MAYA</span><span class="ext">MEL</span></button></li>
                     </ul>
                   </div>
                   <div class="pane-view" id="skill-view" aria-live="polite">
-                    <div class="skill-file" data-skill="unreal">
-                      <p class="cmd" aria-hidden="true">&gt; type UNREAL.EXE</p>
-                      <h3>Unreal Engine 5</h3>
-                      <p class="type">ENGINE</p>
-                      <ul>
-                        <li>Combat &amp; upgrade systems with input-based targeting</li>
-                        <li>Procedural terrain using mesh chunking</li>
-                        <li>Anim Blueprints &amp; procedural weapon recoil</li>
-                        <li>Decoupled code: delegates, interfaces, inheritance</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="unity">
-                      <p class="cmd" aria-hidden="true">&gt; type UNITY.EXE</p>
-                      <h3>Unity &amp; C#</h3>
-                      <p class="type">ENGINE</p>
-                      <ul>
-                        <li>Game jam winner, published on Steam</li>
-                        <li>Multiplayer with Netcode for GameObjects</li>
-                        <li>Replicated active ragdoll physics</li>
-                        <li>NavMesh AI driven by state machines</li>
-                      </ul>
-                    </div>
                     <div class="skill-file" data-skill="cpp">
-                      <p class="cmd" aria-hidden="true">&gt; type CPP.SYS</p>
+                      <p class="cmd" aria-hidden="true">&gt; type CPP.H</p>
                       <h3>C++ &amp; OOP</h3>
                       <p class="type">LANGUAGE</p>
                       <ul>
@@ -138,7 +116,7 @@
                       </ul>
                     </div>
                     <div class="skill-file" data-skill="opengl">
-                      <p class="cmd" aria-hidden="true">&gt; type OPENGL.DLL</p>
+                      <p class="cmd" aria-hidden="true">&gt; type OPENGL.H</p>
                       <h3>OpenGL</h3>
                       <p class="type">GRAPHICS</p>
                       <ul>
@@ -150,24 +128,47 @@
                         <li>Particle-based layered clouds</li>
                       </ul>
                     </div>
-                    <div class="skill-file" data-skill="maya">
-                      <p class="cmd" aria-hidden="true">&gt; type MAYA.EXE</p>
-                      <h3>Autodesk Maya</h3>
-                      <p class="type">3D ART</p>
+                    <div class="skill-file" data-skill="unreal">
+                      <p class="cmd" aria-hidden="true">&gt; type UNREAL.H</p>
+                      <h3>Unreal Engine 5</h3>
+                      <p class="type">ENGINE</p>
                       <ul>
-                        <li>Game-ready modelling &amp; UV unwrapping</li>
-                        <li>Basic rigging</li>
-                        <li>Exporting animation to Unreal &amp; Unity</li>
+                        <li>Procedural terrain in C++: chunks queued &amp; built off a timer</li>
+                        <li>Baking procedural chunks to a static mesh for runtime virtual textures</li>
+                        <li>Chaos vehicle sim: per-wheel traction &amp; tyre slip curves</li>
+                        <li>AI drivers: spline steering &amp; lane-based overtaking</li>
+                        <li>Decoupled code: delegates, interfaces, inheritance</li>
+                      </ul>
+                    </div>
+                    <div class="skill-file" data-skill="unity">
+                      <p class="cmd" aria-hidden="true">&gt; type UNITY.CS</p>
+                      <h3>Unity &amp; C#</h3>
+                      <p class="type">ENGINE</p>
+                      <ul>
+                        <li>Game jam winner, published on Steam</li>
+                        <li>Multiplayer with Netcode for GameObjects</li>
+                        <li>Replicated active ragdoll physics</li>
+                        <li>NavMesh AI driven by state machines</li>
                       </ul>
                     </div>
                     <div class="skill-file" data-skill="git">
-                      <p class="cmd" aria-hidden="true">&gt; type GIT.BAT</p>
+                      <p class="cmd" aria-hidden="true">&gt; type GIT.SH</p>
                       <h3>Git</h3>
                       <p class="type">TOOLS</p>
                       <ul>
                         <li>Version control on every project</li>
                         <li>Branching workflows in team projects</li>
                         <li>Repositories hosted on GitHub</li>
+                      </ul>
+                    </div>
+                    <div class="skill-file" data-skill="maya">
+                      <p class="cmd" aria-hidden="true">&gt; type MAYA.MEL</p>
+                      <h3>Autodesk Maya</h3>
+                      <p class="type">3D ART</p>
+                      <ul>
+                        <li>Game-ready modelling &amp; UV unwrapping</li>
+                        <li>Basic rigging</li>
+                        <li>Exporting animation to Unreal &amp; Unity</li>
                       </ul>
                     </div>
                   </div>
@@ -228,8 +229,8 @@
     <!-- ============ Projects ============ -->
     <section id="projects">
       <div class="container">
-        <h2 class="section-title">Portfolio</h2>
-        <p class="section-intro">Pick a cartridge. Each one is a project I've designed and programmed.</p>
+        <h2 class="section-title">Engine &amp; Systems Work</h2>
+        <p class="section-intro">Pick a cartridge. These are the projects where I'm building the systems myself, each written up as an engineering case study.</p>
 
         <!-- ============================================================
              ADDING A NEW PROJECT? Create its page first (copy
@@ -266,28 +267,6 @@
 
         <div class="game-shelf">
 
-          <a class="cart-slot" href="projects/uncharted-rally.html" style="--shell: #2f5a40">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Uncharted Rally</div>
-                    <img src="assets/images/projects/uncharted-rally/InGame.png" alt="Procedurally generated rally stage in Uncharted Rally" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Uncharted Rally</h3>
-              <p class="cart-sub">Procedurally Generated Rally Game</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Solo Developer</li><li>In Development</li></ul>
-            </div>
-          </a>
-
           <a class="cart-slot" href="projects/ollie-engine.html" style="--shell: #7a4a1c">
             <div class="cart" aria-hidden="true">
               <div class="cart-tilt">
@@ -305,19 +284,19 @@
             <div class="shelf-plank"></div>
             <div class="cart-info">
               <h3>OllieEngine</h3>
-              <p class="cart-sub">Custom C++ Game Engine</p>
+              <p class="cart-sub">Game engine from scratch: renderer, scene graph, physics</p>
               <ul class="cart-tags"><li>C++</li><li>OpenGL</li><li>Solo Developer</li><li>In Development</li></ul>
             </div>
           </a>
 
-          <a class="cart-slot" href="projects/knights-resurrection.html" style="--shell: #5e3232">
+          <a class="cart-slot" href="projects/uncharted-rally.html" style="--shell: #2f5a40">
             <div class="cart" aria-hidden="true">
               <div class="cart-tilt">
                 <div class="cart-face">
                   <span class="cart-emboss">OC GAME PAK</span>
                   <div class="cart-label">
-                    <div class="cart-label-top">Knights Resurrection</div>
-                    <img src="assets/images/projects/knights-resurrection/MianCharacterClose.png" alt="The main character Iraemyr in Knights Resurrection" />
+                    <div class="cart-label-top">Uncharted Rally</div>
+                    <img src="assets/images/projects/uncharted-rally/InGame.png" alt="Procedurally generated rally stage in Uncharted Rally" />
                   </div>
                   <span class="cart-arrow">&#9650;</span>
                   <span class="cart-grip"></span>
@@ -326,56 +305,40 @@
             </div>
             <div class="shelf-plank"></div>
             <div class="cart-info">
-              <h3>Knights Resurrection</h3>
-              <p class="cart-sub">Open World Fantasy RPG</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Combat Designer</li><li>Gameplay Programmer</li></ul>
+              <h3>Uncharted Rally</h3>
+              <p class="cart-sub">Procedural terrain &amp; vehicle simulation</p>
+              <ul class="cart-tags"><li>Unreal C++</li><li>Chaos Vehicle</li><li>Solo Developer</li><li>In Development</li></ul>
             </div>
           </a>
 
-          <a class="cart-slot" href="projects/spitting-fax.html" style="--shell: #463a66">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Spitting Fax</div>
-                    <img src="assets/images/projects/spitting-fax/Lobby.png" alt="Spitting Fax multiplayer lobby screen" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Spitting Fax</h3>
-              <p class="cart-sub">Physics-Based Party Game</p>
-              <ul class="cart-tags"><li>Unity</li><li>Physics Programmer</li><li>Multiplayer</li></ul>
-            </div>
-          </a>
+        </div>
 
-          <a class="cart-slot" href="projects/echoes-of-salvation.html" style="--shell: #2d4a63">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Echoes Of Salvation</div>
-                    <img src="assets/images/projects/echoes-of-salvation/echoes-poster.jpg" alt="Echoes Of Salvation poster of a robot holding a weapon" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Echoes Of Salvation</h3>
-              <p class="cart-sub">First Person Arena Shooter</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Lead Programmer</li><li>Combat Designer</li></ul>
-            </div>
+        <!-- Game projects: smaller strip under the systems work. To add one,
+             copy a .game-chip link below. -->
+        <h3 class="strip-title"><span class="dim">//</span> Game projects</h3>
+        <p class="strip-intro">Team and jam games where I built gameplay, combat and physics systems.</p>
+        <div class="game-strip">
+          <a class="game-chip" href="projects/spitting-fax.html">
+            <img src="assets/images/projects/spitting-fax/Lobby.png" alt="Spitting Fax multiplayer lobby screen" />
+            <span class="chip-text">
+              <span class="chip-title">Spitting Fax</span>
+              <span class="chip-sub">Unity &middot; replicated active ragdoll physics &middot; multiplayer party game</span>
+            </span>
           </a>
-
+          <a class="game-chip" href="projects/knights-resurrection.html">
+            <img src="assets/images/projects/knights-resurrection/MianCharacterClose.png" alt="The main character Iraemyr in Knights Resurrection" />
+            <span class="chip-text">
+              <span class="chip-title">Knights Resurrection</span>
+              <span class="chip-sub">Unreal &middot; combat &amp; upgrade systems &middot; open world RPG</span>
+            </span>
+          </a>
+          <a class="game-chip" href="projects/echoes-of-salvation.html">
+            <img src="assets/images/projects/echoes-of-salvation/echoes-poster.jpg" alt="Echoes Of Salvation poster of a robot holding a weapon" />
+            <span class="chip-text">
+              <span class="chip-title">Echoes Of Salvation</span>
+              <span class="chip-sub">Unreal &middot; lead programmer &middot; arena shooter</span>
+            </span>
+          </a>
         </div>
       </div>
     </section>

@@ -23,8 +23,8 @@
         <li class="dropdown">
           <a href="../index.html#projects">Portfolio &#9662;</a>
           <ul class="dropdown-menu">
-            <li><a href="uncharted-rally.html">Uncharted Rally</a></li>
             <li><a href="ollie-engine.html">OllieEngine</a></li>
+            <li><a href="uncharted-rally.html">Uncharted Rally</a></li>
             <li><a href="spitting-fax.html">Spitting Fax</a></li>
             <li><a href="knights-resurrection.html">Knights Resurrection</a></li>
             <li><a href="echoes-of-salvation.html">Echoes Of Salvation</a></li>
@@ -41,7 +41,7 @@
 
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">C++ &amp; OpenGL &middot; Solo Developer</p>
+        <p class="eyebrow">Case study &middot; C++17 &middot; OpenGL 3.3 &middot; Solo</p>
         <h1>OllieEngine</h1>
         <p class="subtitle">
           My own game engine, built from scratch in C++ on top of OpenGL. It's a
@@ -84,74 +84,88 @@
       </div>
     </section>
 
-    <section>
+    <!-- ============ Case study ============
+         Each numbered section answers one question: what was the problem,
+         how is it built, what did I trade off, and what came out of it.
+         Anything wrapped in <span class="todo"> is a placeholder for a real
+         measurement. Replace it once you've profiled. -->
+
+    <section class="case-step">
       <div class="container">
-        <h2 class="section-title">Core Features</h2>
-        <p class="section-intro">What the engine can do so far.</p>
-        <ul class="feature-list">
-          <li>Engine library and game executable kept separate, with games plugging in through an Application interface</li>
-          <li>Scene graph of GameObjects with parent/child transforms, and a component system with its own type IDs instead of C++ RTTI</li>
-          <li>Render queue of draw commands, with JSON materials, shaders and textures loaded from an assets folder</li>
-          <li>glTF model loading that rebuilds a model's whole node tree as GameObjects, tested on a 71-node Sketchfab model</li>
-          <li>Point lights with diffuse and Phong specular shading</li>
-          <li>Keyframe animation from glTF files, blending position and scale linearly and rotation with slerp</li>
-          <li>Rigid-body physics through Bullet, with box, sphere and capsule colliders and static, dynamic or kinematic bodies</li>
-          <li>Quaternion-based rotation and a free-fly camera with mouse look and WASD movement</li>
-          <li>Game loop with delta time, plus keyboard and mouse input handled through GLFW callbacks</li>
+        <p class="step-label"><span class="dim">01 //</span> PROBLEM</p>
+        <h2 class="section-title">Understand what the engine is doing</h2>
+        <p class="section-intro">
+          I'd built games on Unreal and Unity without ever writing the layer
+          underneath them. OllieEngine is the answer to "could I build that
+          myself?": a window, a game loop, a renderer, a scene graph, assets,
+          animation and physics, each one designed and debugged by hand.
+        </p>
+        <ul class="constraint-list">
+          <li><b>Solo</b>, built in my own time</li>
+          <li><b>C++17</b> with small, single-purpose libraries only: GLFW, GLEW, GLM, cgltf, stb_image, Bullet</li>
+          <li><b>OpenGL 3.3 core</b>, so every draw goes through my own shaders and buffers</li>
+          <li>Game code must <b>never</b> reach into engine internals</li>
         </ul>
       </div>
     </section>
 
-    <section>
-      <div class="container split">
-        <div>
-          <h3>Design</h3>
-          <p>
-            The engine is built as a library under its own <strong>eng</strong>
-            namespace, and the sample game is a separate executable that links
-            against it. Game code only ever talks to the engine through the
-            Application interface, the scene and its components, so the two stay
-            cleanly separated.
-          </p>
-          <p>
-            Behaviour lives in <strong>components</strong> rather than deep class
-            hierarchies, so a camera is just a GameObject with a camera component
-            and a player controller attached.
-          </p>
-          <p>
-            Assets live outside the code: materials are <strong>JSON</strong> files
-            that point at shaders and textures, and a loaded glTF model is made of
-            ordinary GameObjects, so the rest of the engine doesn't need to know
-            where they came from.
-          </p>
-        </div>
-        <div>
-          <h3>Development Challenges</h3>
-          <p>
-            Moving rotation from Euler angles to <strong>quaternions</strong> meant
-            rewriting the camera's mouse look: yaw around the world's up axis, pitch
-            around the camera's own right axis, then normalise so floating-point
-            drift doesn't build up.
-          </p>
-          <p>
-            Getting <strong>Bullet</strong> into the build took some work: its CMake
-            files are too old for CMake 4 without a policy override, and it builds
-            with a different C++ runtime than the engine by default, which stops the
-            two from linking.
-          </p>
-          <p>
-            Some bugs only show up later. The index buffer was being sized with
-            <strong>sizeof(float)</strong> instead of <strong>sizeof(uint32_t)</strong>
-            and only worked because both are 4 bytes.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section>
+    <section class="case-step">
       <div class="container">
-        <h2 class="section-title">The Frame Loop</h2>
-        <p class="section-intro">What the engine does every frame.</p>
+        <p class="step-label"><span class="dim">02 //</span> ARCHITECTURE</p>
+        <h2 class="section-title">How it fits together</h2>
+        <p class="section-intro">
+          The engine is a library under its own <code>eng</code> namespace. The
+          game is a separate executable that only talks to it through the
+          Application interface, the scene and its components.
+        </p>
+<pre class="arch-diagram" aria-label="Diagram: the game executable talks to the engine library through the Application interface. Inside the engine, the scene of GameObjects and components feeds a render queue drawn by the OpenGL renderer, while the physics manager steps Bullet and writes transforms back to GameObjects.">
+ game.exe --&gt; Application { Init, Update, Destroy }
+                  |
+ +-- eng:: -------v-------------------------------------+
+ |  Engine loop: input &gt; dt &gt; physics &gt; update &gt; draw   |
+ |                                                      |
+ |  Scene                                               |
+ |   +- GameObject (parent/child transforms)            |
+ |       +- Components: Mesh, Camera, Light,            |
+ |                      Animation, Physics              |
+ |                                                      |
+ |  RenderQueue  &gt; Material (JSON) &gt; Shader + Texture   |
+ |  PhysicsMgr   &gt; Bullet world, fixed 60Hz step        |
+ |  glTF loader  &gt; plain GameObjects + anim clips       |
+ +------------------------------------------------------+</pre>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>Scene &amp; components</h3>
+            <p>A child's world transform is its own transform combined with its
+            parent's, all the way up the chain. Behaviour lives in components; each
+            component type gets an ID from a small templated counter, so lookups
+            don't depend on C++ RTTI.</p>
+          </div>
+          <div class="arch-card">
+            <h3>Rendering</h3>
+            <p>Anything that wants to be drawn submits a command to a render queue,
+            drawn once per frame with the main camera's matrices. Meshes use a
+            data-driven vertex layout; materials are JSON files naming a shader
+            pair and textures, cached by path.</p>
+          </div>
+          <div class="arch-card">
+            <h3>Assets</h3>
+            <p>Loading a glTF rebuilds the file's node tree as ordinary
+            GameObjects, one mesh component per primitive, so nothing else in the
+            engine knows a model was loaded. Tested on a 71-node, 31-mesh
+            Sketchfab model.</p>
+          </div>
+          <div class="arch-card">
+            <h3>Animation &amp; physics</h3>
+            <p>Clips hold per-node tracks; playback blends the two keyframes either
+            side of the current time: lerp for position and scale, slerp for
+            rotation. A physics manager steps Bullet at a fixed 60Hz and copies
+            body transforms back to their GameObjects.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">The frame</h3>
         <ol class="loop-steps">
           <li>Poll window and input events from GLFW, and work out delta time</li>
           <li>Step the Bullet physics world at a fixed 60Hz</li>
@@ -159,6 +173,70 @@
           <li>Gather the main camera's matrices and the scene's lights</li>
           <li>Draw everything in the render queue with lighting, then swap buffers</li>
         </ol>
+      </div>
+    </section>
+
+    <section class="case-step">
+      <div class="container">
+        <p class="step-label"><span class="dim">03 //</span> TRADEOFFS</p>
+        <h2 class="section-title">Decisions and what they cost</h2>
+        <div class="tradeoff-list">
+          <div class="tradeoff">
+            <p class="choice">Components over deep class hierarchies</p>
+            <p><b>Why:</b> a camera is just a GameObject with a camera component and a
+            controller attached, so new behaviour doesn't mean a new subclass.</p>
+            <p><b>Cost:</b> an extra lookup to reach a component, and behaviour spread
+            across more small classes.</p>
+          </div>
+          <div class="tradeoff">
+            <p class="choice">Render queue instead of drawing immediately</p>
+            <p><b>Why:</b> objects describe what they want drawn and the engine owns
+            when and how, which leaves room to sort or batch the queue later.</p>
+            <p><b>Cost:</b> one more layer between a mesh and the GPU to debug.</p>
+          </div>
+          <div class="tradeoff">
+            <p class="choice">Integrate Bullet rather than write physics</p>
+            <p><b>Why:</b> the interesting engine problem here is integration:
+            ownership of bodies, a fixed timestep, syncing transforms. A home-grown
+            solver would have eaten months.</p>
+            <p><b>Cost:</b> build pain. Bullet's CMake needed a policy override for
+            CMake 4, and its default C++ runtime didn't match the engine's.</p>
+          </div>
+          <div class="tradeoff">
+            <p class="choice">Quaternions over Euler angles</p>
+            <p><b>Why:</b> rotations stopped combining in strange ways, and the same
+            maths later powered slerp in the animation system.</p>
+            <p><b>Cost:</b> rewriting the camera: yaw around world up, pitch around
+            the camera's own right axis, renormalise after every change.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-step">
+      <div class="container">
+        <p class="step-label"><span class="dim">04 //</span> RESULTS</p>
+        <h2 class="section-title">Where it stands</h2>
+        <p class="section-intro">
+          The engine loads, lights and animates glTF models and runs rigid-body
+          physics, driven by a sample game that never touches engine internals.
+        </p>
+        <table class="results-table">
+          <thead><tr><th>Measurement</th><th>Scene</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Frame time</td><td>Sten gun viewmodel + physics test scene</td><td><span class="todo">TODO: ms / frame</span></td></tr>
+            <tr><td>Draw calls per frame</td><td>Same scene</td><td><span class="todo">TODO: count</span></td></tr>
+            <tr><td>Physics step cost</td><td>Fixed 60Hz Bullet step</td><td><span class="todo">TODO: ms / step</span></td></tr>
+            <tr><td>glTF load time</td><td>71-node, 31-mesh model</td><td><span class="todo">TODO: ms</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">Bugs worth remembering</h3>
+        <ul class="feature-list">
+          <li>The index buffer was sized with <code>sizeof(float)</code> instead of <code>sizeof(uint32_t)</code>, and only worked because both are 4 bytes.</li>
+          <li>Mouse look was multiplied by delta time, so turn speed changed with frame rate. Mouse delta is already per frame.</li>
+          <li>The camera's view matrix still inherits a parent's scale, which would skew the view under a stretched parent. Still open.</li>
+        </ul>
       </div>
     </section>
 
@@ -174,8 +252,8 @@
     </section>
 
     <div class="container project-nav">
-      <a class="btn btn-ghost" href="uncharted-rally.html">&larr; Prev: Uncharted Rally</a>
-      <a class="btn btn-ghost" href="spitting-fax.html">Next: Spitting Fax &rarr;</a>
+      <a class="btn btn-ghost" href="../index.html#projects">&larr; All projects</a>
+      <a class="btn btn-ghost" href="uncharted-rally.html">Next: Uncharted Rally &rarr;</a>
     </div>
 
   </main>
