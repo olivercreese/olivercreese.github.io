@@ -33,35 +33,59 @@
   <meta name="description" content="One sentence describing what this post covers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
+<body class="ide">
 
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="brand" href="../index.html">OLIVER CREESE</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu">
-        <li><a href="../index.html">Home</a></li>
-        <li class="dropdown">
-          <a href="../index.html#projects">Portfolio &#9662;</a>
-          <ul class="dropdown-menu">
-            <li><a href="../projects/ollie-engine.html">OllieEngine</a></li>
-            <li><a href="../projects/uncharted-rally.html">Uncharted Rally</a></li>
-            <li><a href="../projects/spitting-fax.html">Spitting Fax</a></li>
-            <li><a href="../projects/knights-resurrection.html">Knights Resurrection</a></li>
-            <li><a href="../projects/echoes-of-salvation.html">Echoes Of Salvation</a></li>
-          </ul>
-        </li>
-        <li><a href="../index.html#skills">Skills</a></li>
-        <li><a href="../blog.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="titlebar">
+    <button class="explorer-toggle" aria-label="Show files" aria-controls="explorer" aria-expanded="false">&#9776;</button>
+    <span class="logo" aria-hidden="true">OC</span>
+    <a class="sln" href="../index.html">OliverCreese.sln</a>
+    <span class="branch">main</span>
+    <ul class="menus">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../blog.html">DevLogs</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a class="run" href="https://github.com/olivercreese" target="_blank" rel="noopener">GitHub</a>
   </header>
+
+  <div class="workbench">
+    <aside class="explorer" id="explorer" aria-label="Site navigation">
+      <p class="pane-head"><span>Solution Explorer</span><span>5 projects</span></p>
+      <details open>
+        <summary style="--d:0"><span class="sol">Solution</span> OliverCreese</summary>
+        <ul>
+            <li><a href="../index.html" style="--d:1"><span class="ft md">MD</span>README.md</a></li>
+            <li><details open><summary style="--d:1">Engine &amp; Systems</summary><ul>
+              <li><a href="../projects/ollie-engine.html" style="--d:2"><span class="ft cpp">C++</span>OllieEngine.cpp</a></li>
+              <li><a href="../projects/uncharted-rally.html" style="--d:2"><span class="ft cpp">C++</span>UnchartedRally.cpp</a></li>
+            </ul></details></li>
+            <li><details open><summary style="--d:1">Game Projects</summary><ul>
+              <li><a href="../projects/spitting-fax.html" style="--d:2"><span class="ft cs">C#</span>SpittingFax.cs</a></li>
+              <li><a href="../projects/knights-resurrection.html" style="--d:2"><span class="ft cpp">C++</span>KnightsResurrection.cpp</a></li>
+              <li><a href="../projects/echoes-of-salvation.html" style="--d:2"><span class="ft cpp">C++</span>EchoesOfSalvation.cpp</a></li>
+            </ul></details></li>
+            <li><details open><summary style="--d:1">DevLogs</summary><ul>
+              <li><a href="../blog.html" style="--d:2"><span class="ft md">MD</span>index.md</a></li>
+              <li><a href="../blog/ollie-engine-002.html" style="--d:2"><span class="ft md">MD</span>OllieEngine_002.md</a></li>
+              <li><a href="../blog/ollie-engine-001.html" style="--d:2"><span class="ft md">MD</span>OllieEngine_001.md</a></li>
+              <li><a href="../blog/uncharted-rally-008.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_008.md</a></li>
+              <li><a href="../blog/uncharted-rally-007.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_007.md</a></li>
+              <li><a href="../blog/uncharted-rally-0006.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0006.md</a></li>
+              <li><a href="../blog/uncharted-rally-devlog-0005.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0005.md</a></li>
+              <li><a href="../blog/dev-log-0004-uncharted-rally-2.html" style="--d:2"><span class="ft md">MD</span>UnchartedRally_0004.md</a></li>
+            </ul></details></li>
+            <li><a href="../index.html#skills" style="--d:1"><span class="ft h">H</span>Skills.h</a></li>
+            <li><a href="../index.html#contact" style="--d:1"><span class="ft json">{}</span>Contact.json</a></li>
+        </ul>
+      </details>
+    </aside>
+    <div class="editor">
+      <div class="tabs"><span class="tab active"><span class="ft md">MD</span>NewPost.md</span></div>
+      <p class="crumbs"><span>OliverCreese</span><span>DevLogs</span><span>NewPost.md</span></p>
 
   <main>
 
@@ -135,6 +159,15 @@
       </div>
     </div>
   </footer>
+
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span class="ok">Build succeeded</span>
+    <span class="hide-sm">main</span>
+    <span class="right"><span class="pos">Ln 1, Col 1</span><span class="hide-sm">UTF-8</span><span>Markdown</span></span>
+  </div>
 
   <script src="../js/main.js"></script>
 </body>
