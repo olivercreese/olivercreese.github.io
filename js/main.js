@@ -117,6 +117,14 @@ if (statusPos) {
   update();
 }
 
+// Homepage Output window: count the project pages and devlog posts
+// listed in the Solution Explorer, so the "build" numbers stay right.
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const folder = { projects: "/projects/", posts: "/blog/" }[el.dataset.count];
+  if (!folder) return;
+  el.textContent = Array.from(document.querySelectorAll(".tree a")).filter((a) => a.href.includes(folder)).length;
+});
+
 // Keep the footer year current automatically
 const yearSpan = document.querySelector("#year");
 if (yearSpan) {
