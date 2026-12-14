@@ -56,13 +56,12 @@
 
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Game project &middot; Unreal C++ &middot; Solo &middot; Dissertation</p>
+        <p class="eyebrow">Unreal Engine &middot; Solo Developer</p>
         <h1>Uncharted Rally</h1>
         <p class="subtitle">
-          A procedurally generated rally game and my final year dissertation at
-          Kingston University. Under the hood it's a runtime terrain and track
-          generator in C++ feeding a per-wheel vehicle simulation, so every stage
-          is new and every surface drives differently.
+          A procedurally generated rally game — my final year dissertation project at
+          Kingston University, built on the Unreal Engine framework to create a
+          unique rally gaming experience.
         </p>
 
         <div class="video-embed">
@@ -102,140 +101,58 @@
       </div>
     </section>
 
-    <!-- ============ Case study ============
-         Each numbered section answers one question: what was the problem,
-         how is it built, what did I trade off, and what came out of it.
-         Anything wrapped in <span class="todo"> is a placeholder for a real
-         measurement. Replace it once you've profiled. -->
-
-    <section class="case-step">
+    <section>
       <div class="container">
-        <p class="step-label"><span class="dim">01 //</span> PROBLEM</p>
-        <h2 class="section-title">Generate a whole rally stage at runtime</h2>
-        <p class="section-intro">
-          Every stage is new: terrain, track, surface, foliage and weather are all
-          generated when it loads. It has to drive like a rally car on that
-          surface, and it has to generate without freezing the game.
-        </p>
-        <ul class="constraint-list">
-          <li><b>Solo</b>, as my final year dissertation at Kingston University</li>
-          <li>Generation can't <b>hog the game thread</b></li>
-          <li>Track and terrain must <b>blend seamlessly</b>, not look stitched together</li>
-          <li>Car setup (tyres, suspension, drivetrain) must <b>matter</b> on each surface</li>
+        <h2 class="section-title">Core Features</h2>
+        <p class="section-intro">The technical systems that drive each generated stage.</p>
+        <ul class="feature-list">
+          <li>Procedural terrain system using a custom chunking algorithm</li>
+          <li>Dynamic texturing using virtual textures and auto-materials</li>
+          <li>Advanced AI logic with programmable difficulty</li>
+          <li>PCG setup for foliage and track pathfinding</li>
+          <li>Mesh deformation algorithm for terrain deformation around the track</li>
+          <li>Customisable vehicle setup using Chaos Vehicle</li>
         </ul>
       </div>
     </section>
 
-    <section class="case-step">
-      <div class="container">
-        <p class="step-label"><span class="dim">02 //</span> ARCHITECTURE</p>
-        <h2 class="section-title">The generation pipeline</h2>
-        <p class="section-intro">
-          The chunk generation was rewritten from Blueprint into C++ so I could
-          manage memory and spread the work across frames.
-        </p>
-        <ol class="loop-steps">
-          <li>Stage parameters are picked: surface, weather and layout</li>
-          <li>Terrain chunk positions are queued and generated a few at a time</li>
-          <li>The track spline deforms the terrain around it, chunk by chunk</li>
-          <li>All chunks are baked into one static mesh</li>
-          <li>A runtime virtual texture blends the track into the terrain</li>
-          <li>Foliage, surface physics and AI driver lanes are laid along the track</li>
-        </ol>
-
-
-        <div class="arch-grid">
-          <div class="arch-card">
-            <h3>Terrain chunks</h3>
-            <p>Chunk positions go into a queue and are generated gradually on a
-            timer instead of all at once. Chunks are kept in an array of pointers so
-            regeneration can reuse the same path.</p>
-          </div>
-          <div class="arch-card">
-            <h3>Bake &amp; blend</h3>
-            <p>A bake function, adapted from Unreal's editor-only procedural mesh
-            baking code, merges every chunk into one static mesh so a runtime
-            virtual texture can capture the auto-material and blend the track into
-            the terrain.</p>
-          </div>
-          <div class="arch-card">
-            <h3>Vehicle sim</h3>
-            <p>A C++ parent class on top of Chaos Wheeled Vehicle exposes wheel
-            settings Blueprint can't reach. On a fixed update, each wheel's friction
-            multiplier comes from whether it's on the track, the weather and the
-            tyre compound's lateral slip curve.</p>
-          </div>
-          <div class="arch-card">
-            <h3>AI drivers</h3>
-            <p>Steering maps the angle between the car's forward vector and a point
-            ahead on the spline. Lanes offset that point left or right, and a
-            proximity box decides when it's safe to overtake.</p>
-          </div>
+    <section>
+      <div class="container split">
+        <div>
+          <h3>Design</h3>
+          <p>
+            The project aims to capture photorealism and use Unreal Engine's powerful
+            real-time rendering capabilities. Each stage hands the player a new set of
+            parameters, so vehicle setup decisions matter as much as driving skill.
+          </p>
+          <p>
+            Inspired by <strong>DiRT Rally</strong> and <strong>Art of Rally</strong>.
+            Targeting Windows, with potential to explore consoles later.
+          </p>
+        </div>
+        <div>
+          <h3>Development Challenges</h3>
+          <p>
+            Mesh deformation initially caused performance problems, which I solved by
+            applying the same chunking method used for terrain generation.
+          </p>
+          <p>
+            Implementing virtual textures on procedural geometry was another hurdle —
+            the solution was converting the procedural meshes to static meshes so they
+            could be baked and blended correctly.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="case-step">
+    <section>
       <div class="container">
-        <p class="step-label"><span class="dim">03 //</span> TRADEOFFS</p>
-        <h2 class="section-title">Decisions and what they cost</h2>
-        <div class="tradeoff-list">
-          <div class="tradeoff">
-            <p class="choice">Queued generation over one big burst</p>
-            <p><b>Why:</b> generating every chunk at once on the game thread stalled
-            everything else. A timer-driven queue keeps the game responsive.</p>
-            <p><b>Cost:</b> total generation takes longer than doing it all in one
-            go.</p>
-          </div>
-          <div class="tradeoff">
-            <p class="choice">Bake to a static mesh instead of keeping procedural meshes</p>
-            <p><b>Why:</b> unlocks runtime virtual textures, and the auto-material
-            no longer recalculates every frame, only when state changes.</p>
-            <p><b>Cost:</b> a fragile pipeline. Wrong build settings gave black lit
-            terrain, and ordering mistakes crashed the editor.</p>
-          </div>
-          <div class="tradeoff">
-            <p class="choice">Chunked mesh deformation</p>
-            <p><b>Why:</b> deforming the terrain around the track was a performance
-            problem until it reused the same chunking as generation.</p>
-            <p><b>Cost:</b> <span class="todo">TODO: what did this trade away?</span></p>
-          </div>
-          <div class="tradeoff">
-            <p class="choice">Build on Chaos Vehicle instead of a custom model</p>
-            <p><b>Why:</b> a working, tunable car early, so time could go into
-            surfaces, traction and AI.</p>
-            <p><b>Cost:</b> its built-in RPM limiter cuts engine audio abruptly and
-            can't be controlled. I'm now weighing an override, a third-party or a
-            custom vehicle component.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-step">
-      <div class="container">
-        <p class="step-label"><span class="dim">04 //</span> RESULTS</p>
-        <h2 class="section-title">Where it stands</h2>
-        <p class="section-intro">
-          Stages generate with six surface types, weather, foliage and AI
-          opponents, and the track blends into the terrain through the RVT.
-        </p>
-        <table class="results-table">
-          <thead><tr><th>Measurement</th><th>Before</th><th>After</th></tr></thead>
-          <tbody>
-            <tr><td>Stage generation time</td><td><span class="todo">TODO: s</span></td><td><span class="todo">TODO: s</span></td></tr>
-            <tr><td>Longest game-thread hitch while generating</td><td><span class="todo">TODO: ms (all at once)</span></td><td><span class="todo">TODO: ms (queued)</span></td></tr>
-            <tr><td>Frame time on a stage</td><td><span class="todo">TODO: ms (procedural)</span></td><td><span class="todo">TODO: ms (baked + RVT)</span></td></tr>
-            <tr><td>Chunks per stage</td><td colspan="2"><span class="todo">TODO: count &amp; size</span></td></tr>
-          </tbody>
-        </table>
-
-        <h3 class="sub-title">Gameplay loop</h3>
+        <h2 class="section-title">Gameplay Loop</h2>
         <ol class="loop-steps">
           <li>Stage parameters are generated and shown to the player</li>
           <li>Player customises their car to suit the stage</li>
           <li>Player races against the AI opponent</li>
-          <li>Win to advance to the next stage, fail and restart</li>
+          <li>Win to advance to the next stage — fail and restart</li>
         </ol>
       </div>
     </section>

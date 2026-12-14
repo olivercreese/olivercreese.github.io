@@ -616,111 +616,6 @@ section { padding: 4.5rem 0; }
 .chip-sub { color: var(--muted); font-size: 0.72rem; line-height: 1.45; }
 
 /* ============================================================
-   Project pages: engineering case study
-   (Problem / Architecture / Tradeoffs / Results)
-   ============================================================ */
-.case-step { border-top: 1px solid var(--border); }
-.step-label {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-}
-.step-label .dim { color: var(--muted); }
-.sub-title { font-size: 1.1rem; margin: 2.8rem 0 1rem; }
-
-code {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.05em 0.35em;
-  font-size: 0.9em;
-}
-
-.constraint-list { list-style: none; display: grid; gap: 0.4rem; }
-.constraint-list li { color: var(--muted); font-size: 0.95rem; }
-.constraint-list li::before { content: "assert "; color: var(--muted); }
-.constraint-list b { color: var(--text); }
-
-.arch-diagram {
-  background: #060805;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: #6fcf94;
-  text-shadow: 0 0 6px rgba(111, 207, 148, 0.35);
-  padding: 1.2rem 1.4rem;
-  font-size: clamp(0.58rem, 1.6vw, 0.85rem);
-  line-height: 1.45;
-  overflow-x: auto;
-  margin-bottom: 2rem;
-}
-
-.arch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-}
-.arch-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.2rem;
-}
-.arch-card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 0.5rem; }
-.arch-card p { color: var(--muted); font-size: 0.9rem; }
-
-.tradeoff-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-}
-.tradeoff {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 1.1rem 1.2rem;
-  font-size: 0.9rem;
-}
-.tradeoff p { color: var(--muted); margin-bottom: 0.4rem; }
-.tradeoff p:last-child { margin-bottom: 0; }
-.tradeoff b { color: var(--text); }
-.tradeoff .choice { color: var(--text); font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; }
-
-.results-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-.results-table th,
-.results-table td {
-  text-align: left;
-  padding: 0.7rem 0.8rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.results-table th { color: var(--muted); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
-
-/* A placeholder for a number that hasn't been measured yet. Search the
-   site for class="todo" to find them all. */
-.todo {
-  display: inline-block;
-  color: #e0b25a;
-  background: rgba(224, 178, 90, 0.08);
-  border: 1px dashed #e0b25a;
-  border-radius: 4px;
-  padding: 0.05em 0.45em;
-  font-size: 0.85em;
-  white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-  .results-table { font-size: 0.8rem; }
-  .results-table th, .results-table td { padding: 0.55rem 0.4rem; }
-  .todo { white-space: normal; }
-}
-
-/* ============================================================
    IDE shell (styled after a classic dark desktop IDE):
    menu bar + toolbar, document tabs + navigation bar, line-number
    gutter, Solution Explorer docked on the right, blue status bar.
@@ -1220,5 +1115,4 @@ a.doc-tab.active:hover { background: var(--select); }
 .skill-card li::before { content: "\25B8"; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.15rem; }
 @media (max-width: 400px) { .skill-grid { grid-template-columns: minmax(0, 1fr); } }
 
-.loop-steps + .arch-grid { margin-top: 2rem; }
 .skill-card img.on-dark { background: #3f3f46; }
