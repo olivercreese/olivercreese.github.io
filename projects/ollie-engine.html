@@ -25,10 +25,10 @@
         <li class="opt"><span>Debug</span></li>
         <li class="opt"><span>Test</span></li>
         <li class="opt"><span>Analyze</span></li>
-        <li><a href="../index.html#skills">Tools</a></li>
+        <li><a href="../skills.html">Tools</a></li>
         <li class="opt"><span>Extensions</span></li>
         <li class="opt"><span>Window</span></li>
-        <li><a href="../index.html#contact">Help</a></li>
+        <li><a href="../contact.html">Help</a></li>
       </ul>
       <span class="vs-search" aria-hidden="true">Search (Ctrl+Q)</span>
       <a class="sln-badge" href="../index.html">OliverCreese</a>
@@ -47,7 +47,7 @@
 
   <div class="workbench">
     <div class="editor">
-      <div class="doc-tabs"><span class="doc-tab active"><span class="ic cpp">++</span>OllieEngine.cpp<span class="pin" aria-hidden="true">&#128392;&#xFE0E;</span><span class="x" aria-hidden="true">&#10005;</span></span></div>
+      <div class="doc-tabs" role="tablist" aria-label="Open files"><span class="doc-tab active" data-ic="cpp" data-badge="++" data-name="OllieEngine.cpp"><span class="ic cpp">++</span>OllieEngine.cpp</span></div>
       <p class="navbar"><span><i class="ico p"></i>OllieEngine</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>OllieEngine::CaseStudy()</span></p>
       <div class="code-area">
         <div class="gutter" aria-hidden="true"></div>
@@ -129,26 +129,10 @@
         <p class="step-label"><span class="dim">02 //</span> ARCHITECTURE</p>
         <h2 class="section-title">How it fits together</h2>
         <p class="section-intro">
-          The engine is a library under its own <code>eng</code> namespace. The
+          The engine is a library under its own <strong>eng</strong> namespace. The
           game is a separate executable that only talks to it through the
           Application interface, the scene and its components.
         </p>
-<pre class="arch-diagram" aria-label="Diagram: the game executable talks to the engine library through the Application interface. Inside the engine, the scene of GameObjects and components feeds a render queue drawn by the OpenGL renderer, while the physics manager steps Bullet and writes transforms back to GameObjects.">
- game.exe --&gt; Application { Init, Update, Destroy }
-                  |
- +-- eng:: -------v-------------------------------------+
- |  Engine loop: input &gt; dt &gt; physics &gt; update &gt; draw   |
- |                                                      |
- |  Scene                                               |
- |   +- GameObject (parent/child transforms)            |
- |       +- Components: Mesh, Camera, Light,            |
- |                      Animation, Physics              |
- |                                                      |
- |  RenderQueue  &gt; Material (JSON) &gt; Shader + Texture   |
- |  PhysicsMgr   &gt; Bullet world, fixed 60Hz step        |
- |  glTF loader  &gt; plain GameObjects + anim clips       |
- +------------------------------------------------------+</pre>
-
         <div class="arch-grid">
           <div class="arch-card">
             <h3>Scene &amp; components</h3>
@@ -248,7 +232,7 @@
 
         <h3 class="sub-title">Bugs worth remembering</h3>
         <ul class="feature-list">
-          <li>The index buffer was sized with <code>sizeof(float)</code> instead of <code>sizeof(uint32_t)</code>, and only worked because both are 4 bytes.</li>
+          <li>The index buffer was sized with <strong>sizeof(float)</strong> instead of <strong>sizeof(uint32_t)</strong>, and only worked because both are 4 bytes.</li>
           <li>Mouse look was multiplied by delta time, so turn speed changed with frame rate. Mouse delta is already per frame.</li>
           <li>The camera's view matrix still inherits a parent's scale, which would skew the view under a stretched parent. Still open.</li>
         </ul>
@@ -296,14 +280,14 @@
           <ul>
           <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Solution Items</summary><ul>
             <li><a href="../index.html" style="--d:2"><span class="ic md">M</span>README.md</a></li>
-            <li><a href="../index.html#skills" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
-            <li><a href="../index.html#contact" style="--d:2"><span class="ic json">{}</span>Contact.json</a></li>
+            <li><a href="../skills.html" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
+            <li><a href="../contact.html" style="--d:2"><span class="ic h">h</span>Contact.h</a></li>
           </ul></details></li>
-          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Engine &amp; Systems</summary><ul>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Projects</summary><ul>
             <li><a href="../projects/ollie-engine.html" style="--d:2" aria-current="page" class="startup"><span class="ic cpp">++</span>OllieEngine</a></li>
-            <li><a href="../projects/uncharted-rally.html" style="--d:2"><span class="ic cpp">++</span>UnchartedRally</a></li>
           </ul></details></li>
           <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Game Projects</summary><ul>
+            <li><a href="../projects/uncharted-rally.html" style="--d:2"><span class="ic cpp">++</span>UnchartedRally</a></li>
             <li><a href="../projects/spitting-fax.html" style="--d:2"><span class="ic cs">C#</span>SpittingFax</a></li>
             <li><a href="../projects/knights-resurrection.html" style="--d:2"><span class="ic cpp">++</span>KnightsResurrection</a></li>
             <li><a href="../projects/echoes-of-salvation.html" style="--d:2"><span class="ic cpp">++</span>EchoesOfSalvation</a></li>

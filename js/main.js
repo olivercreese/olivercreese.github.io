@@ -19,6 +19,62 @@ if (explorer && explorerToggle) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setExplorer(false); });
 }
 
+// Open-file tabs: every page you visit opens as a tab, like files in an
+// IDE. The list is kept for this browser session, so tabs stay open as
+// you move between pages. Closing the tab you're on takes you to the
+// next one along (or back to README.md if it was the last).
+const tabBar = document.querySelector(".doc-tabs");
+const thisTab = tabBar && tabBar.querySelector(".doc-tab.active");
+if (tabBar && thisTab) {
+  const KEY = "openTabs";
+  const norm = (u) => { u = u.split("#")[0].split("?")[0]; return u.endsWith("/") ? u + "index.html" : u; };
+  const here = norm(location.href);
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { return []; } };
+  const save = (tabs) => { try { sessionStorage.setItem(KEY, JSON.stringify(tabs)); } catch { /* storage off: just this tab */ } };
+
+  let tabs = load();
+  if (!tabs.some((t) => t.url === here)) {
+    tabs.push({ url: here, name: thisTab.dataset.name, ic: thisTab.dataset.ic, badge: thisTab.dataset.badge });
+    save(tabs);
+  }
+
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const home = norm(document.querySelector(".sln-badge").href);
+
+  function render() {
+    tabBar.innerHTML = tabs.map((t) => {
+      const active = t.url === here;
+      return `<a class="doc-tab${active ? " active" : ""}" href="${esc(t.url)}"${active ? ' aria-current="page"' : ""}>` +
+        `<span class="ic ${esc(t.ic)}">${esc(t.badge)}</span>${esc(t.name)}` +
+        `<button type="button" class="close" data-url="${esc(t.url)}" aria-label="Close ${esc(t.name)}">&#10005;</button></a>`;
+    }).join("");
+    const current = tabBar.querySelector(".active");
+    // keep the active tab in view when the bar overflows (phones)
+    if (current) tabBar.scrollLeft = Math.max(0, current.offsetLeft + current.offsetWidth - tabBar.clientWidth);
+  }
+
+  tabBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".close");
+    if (!btn) return;
+    e.preventDefault();
+    const i = tabs.findIndex((t) => t.url === btn.dataset.url);
+    if (i === -1) return;
+    tabs.splice(i, 1);
+    save(tabs);
+    if (btn.dataset.url !== here) { render(); return; }
+    const next = tabs[i] || tabs[i - 1];
+    location.href = next ? next.url : home;
+  });
+
+  // middle-click closes a tab too
+  tabBar.addEventListener("auxclick", (e) => {
+    const tab = e.target.closest(".doc-tab");
+    if (e.button === 1 && tab) { e.preventDefault(); tab.querySelector(".close").click(); }
+  });
+
+  render();
+}
+
 // Solution Explorer search: hide files that don't match, and open
 // any folder that holds a match.
 const treeSearch = document.querySelector(".tw-search input");

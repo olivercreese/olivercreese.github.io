@@ -25,10 +25,10 @@
         <li class="opt"><span>Debug</span></li>
         <li class="opt"><span>Test</span></li>
         <li class="opt"><span>Analyze</span></li>
-        <li><a href="../index.html#skills">Tools</a></li>
+        <li><a href="../skills.html">Tools</a></li>
         <li class="opt"><span>Extensions</span></li>
         <li class="opt"><span>Window</span></li>
-        <li><a href="../index.html#contact">Help</a></li>
+        <li><a href="../contact.html">Help</a></li>
       </ul>
       <span class="vs-search" aria-hidden="true">Search (Ctrl+Q)</span>
       <a class="sln-badge" href="../index.html">OliverCreese</a>
@@ -47,8 +47,8 @@
 
   <div class="workbench">
     <div class="editor">
-      <div class="doc-tabs"><span class="doc-tab active"><span class="ic cpp">++</span>UnchartedRally.cpp<span class="pin" aria-hidden="true">&#128392;&#xFE0E;</span><span class="x" aria-hidden="true">&#10005;</span></span></div>
-      <p class="navbar"><span><i class="ico p"></i>UnchartedRally</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>UnchartedRally::CaseStudy()</span></p>
+      <div class="doc-tabs" role="tablist" aria-label="Open files"><span class="doc-tab active" data-ic="cpp" data-badge="++" data-name="UnchartedRally.cpp"><span class="ic cpp">++</span>UnchartedRally.cpp</span></div>
+      <p class="navbar"><span><i class="ico p"></i>UnchartedRally</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>UnchartedRally::Overview()</span></p>
       <div class="code-area">
         <div class="gutter" aria-hidden="true"></div>
 
@@ -56,7 +56,7 @@
 
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Case study &middot; Unreal C++ &middot; Chaos Vehicle &middot; Solo</p>
+        <p class="eyebrow">Game project &middot; Unreal C++ &middot; Solo &middot; Dissertation</p>
         <h1>Uncharted Rally</h1>
         <p class="subtitle">
           A procedurally generated rally game and my final year dissertation at
@@ -134,24 +134,15 @@
           The chunk generation was rewritten from Blueprint into C++ so I could
           manage memory and spread the work across frames.
         </p>
-<pre class="arch-diagram" aria-label="Diagram of the stage pipeline: stage parameters, then chunked terrain generated from a queue, then the track spline deforms the terrain, chunks are baked into one static mesh, runtime virtual textures blend track and terrain, PCG places foliage, and physical materials set the surface for the Chaos vehicle.">
- Stage params (surface, weather, layout)
-   |
-   v
- Chunk queue --timer--&gt; Terrain chunks (procedural mesh, C++)
-   |
-   v
- Track spline --&gt; deform terrain around track (chunked)
-   |
-   v
- Bake all chunks --&gt; one UStaticMesh
-   |
-   v
- Runtime virtual texture: track + terrain blended
-   |
-   +--&gt; PCG foliage along the track
-   +--&gt; Physical material per surface --&gt; Chaos vehicle
-   +--&gt; AI drivers follow spline lanes</pre>
+        <ol class="loop-steps">
+          <li>Stage parameters are picked: surface, weather and layout</li>
+          <li>Terrain chunk positions are queued and generated a few at a time</li>
+          <li>The track spline deforms the terrain around it, chunk by chunk</li>
+          <li>All chunks are baked into one static mesh</li>
+          <li>A runtime virtual texture blends the track into the terrain</li>
+          <li>Foliage, surface physics and AI driver lanes are laid along the track</li>
+        </ol>
+
 
         <div class="arch-grid">
           <div class="arch-card">
@@ -312,14 +303,14 @@
           <ul>
           <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Solution Items</summary><ul>
             <li><a href="../index.html" style="--d:2"><span class="ic md">M</span>README.md</a></li>
-            <li><a href="../index.html#skills" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
-            <li><a href="../index.html#contact" style="--d:2"><span class="ic json">{}</span>Contact.json</a></li>
+            <li><a href="../skills.html" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
+            <li><a href="../contact.html" style="--d:2"><span class="ic h">h</span>Contact.h</a></li>
           </ul></details></li>
-          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Engine &amp; Systems</summary><ul>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Projects</summary><ul>
             <li><a href="../projects/ollie-engine.html" style="--d:2" class="startup"><span class="ic cpp">++</span>OllieEngine</a></li>
-            <li><a href="../projects/uncharted-rally.html" style="--d:2" aria-current="page"><span class="ic cpp">++</span>UnchartedRally</a></li>
           </ul></details></li>
           <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Game Projects</summary><ul>
+            <li><a href="../projects/uncharted-rally.html" style="--d:2" aria-current="page"><span class="ic cpp">++</span>UnchartedRally</a></li>
             <li><a href="../projects/spitting-fax.html" style="--d:2"><span class="ic cs">C#</span>SpittingFax</a></li>
             <li><a href="../projects/knights-resurrection.html" style="--d:2"><span class="ic cpp">++</span>KnightsResurrection</a></li>
             <li><a href="../projects/echoes-of-salvation.html" style="--d:2"><span class="ic cpp">++</span>EchoesOfSalvation</a></li>
