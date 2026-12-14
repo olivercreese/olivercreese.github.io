@@ -7,35 +7,50 @@
   <meta name="description" content="Dev log #0006 for Uncharted Rally: custom Chaos vehicle pawn, car customisation, and Unreal 5.7's procedural vegetation tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cascadia+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
+<body class="ide">
 
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="brand" href="../index.html">OLIVER CREESE</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu">
-        <li><a href="../index.html">Home</a></li>
-        <li class="dropdown">
-          <a href="../index.html#projects">Portfolio &#9662;</a>
-          <ul class="dropdown-menu">
-            <li><a href="../projects/uncharted-rally.html">Uncharted Rally</a></li>
-            <li><a href="../projects/ollie-engine.html">OllieEngine</a></li>
-            <li><a href="../projects/spitting-fax.html">Spitting Fax</a></li>
-            <li><a href="../projects/knights-resurrection.html">Knights Resurrection</a></li>
-            <li><a href="../projects/echoes-of-salvation.html">Echoes Of Salvation</a></li>
-          </ul>
-        </li>
-        <li><a href="../index.html#skills">Skills</a></li>
-        <li><a href="../blog.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+  <header class="vs-top">
+    <div class="menubar">
+      <span class="logo" aria-hidden="true">OC</span>
+      <ul class="menus">
+        <li><a href="../index.html">File</a></li>
+        <li class="opt"><span>Edit</span></li>
+        <li><a href="../blog.html">View</a></li>
+        <li><a href="https://github.com/olivercreese" target="_blank" rel="noopener">Git</a></li>
+        <li><a href="../index.html#projects">Project</a></li>
+        <li class="opt"><span>Build</span></li>
+        <li class="opt"><span>Debug</span></li>
+        <li class="opt"><span>Test</span></li>
+        <li class="opt"><span>Analyze</span></li>
+        <li><a href="../skills.html">Tools</a></li>
+        <li class="opt"><span>Extensions</span></li>
+        <li class="opt"><span>Window</span></li>
+        <li><a href="../contact.html">Help</a></li>
       </ul>
-    </nav>
+      <span class="vs-search" aria-hidden="true">Search (Ctrl+Q)</span>
+      <a class="sln-badge" href="../index.html">OliverCreese</a>
+      <button class="explorer-toggle" aria-label="Solution Explorer" aria-controls="explorer" aria-expanded="false">&#9776;</button>
+    </div>
+    <div class="toolbar">
+      <span class="grip" aria-hidden="true"></span>
+      <span class="tb" aria-hidden="true">&#9664;</span><span class="tb" aria-hidden="true">&#9654;</span>
+      <span class="sep opt" aria-hidden="true"></span>
+      <span class="combo opt" aria-hidden="true">Release</span>
+      <span class="combo opt" aria-hidden="true">x64</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="start" href="https://github.com/olivercreese" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
   </header>
+
+  <div class="workbench">
+    <div class="editor">
+      <div class="doc-tabs" role="tablist" aria-label="Open files"><span class="doc-tab active" data-ic="md" data-badge="M" data-name="UnchartedRally_0006.md"><span class="ic md">M</span>UnchartedRally_0006.md</span></div>
+      <p class="navbar"><span><i class="ico p"></i>DevLogs</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>Uncharted Rally #0006</span></p>
+      <div class="code-area">
+        <div class="gutter" aria-hidden="true"></div>
 
   <main>
 
@@ -120,6 +135,54 @@
       </div>
     </div>
   </footer>
+
+      </div>
+    </div>
+    <aside class="explorer" id="explorer" aria-label="Solution Explorer">
+      <p class="tw-title"><span>Solution Explorer</span><span class="icons" aria-hidden="true">&#9662; &#9633; &#10005;</span></p>
+      <p class="tw-tools" aria-hidden="true"><span>&#9664;</span><span>&#9654;</span><span>&#8962;</span><span>&#8635;</span><span>&#9783;</span></p>
+      <p class="tw-search"><input type="search" placeholder="Search Solution Explorer (Ctrl+;)" aria-label="Search pages" /></p>
+      <nav class="tree">
+        <details open>
+          <summary style="--d:0"><span class="ic sln">SL</span>Solution 'OliverCreese' (5 of 5 projects)</summary>
+          <ul>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Solution Items</summary><ul>
+            <li><a href="../index.html" style="--d:2"><span class="ic md">M</span>README.md</a></li>
+            <li><a href="../skills.html" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
+            <li><a href="../contact.html" style="--d:2"><span class="ic h">h</span>Contact.h</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Projects</summary><ul>
+            <li><a href="../projects/ollie-engine.html" style="--d:2" class="startup"><span class="ic cpp">++</span>OllieEngine</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Game Projects</summary><ul>
+            <li><a href="../projects/uncharted-rally.html" style="--d:2"><span class="ic cpp">++</span>UnchartedRally</a></li>
+            <li><a href="../projects/spitting-fax.html" style="--d:2"><span class="ic cs">C#</span>SpittingFax</a></li>
+            <li><a href="../projects/knights-resurrection.html" style="--d:2"><span class="ic cpp">++</span>KnightsResurrection</a></li>
+            <li><a href="../projects/echoes-of-salvation.html" style="--d:2"><span class="ic cpp">++</span>EchoesOfSalvation</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>DevLogs</summary><ul>
+            <li><a href="../blog.html" style="--d:2"><span class="ic md">M</span>index.md</a></li>
+            <li><a href="../blog/ollie-engine-002.html" style="--d:2"><span class="ic md">M</span>OllieEngine_002.md</a></li>
+            <li><a href="../blog/ollie-engine-001.html" style="--d:2"><span class="ic md">M</span>OllieEngine_001.md</a></li>
+            <li><a href="../blog/uncharted-rally-008.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_008.md</a></li>
+            <li><a href="../blog/uncharted-rally-007.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_007.md</a></li>
+            <li><a href="../blog/uncharted-rally-0006.html" style="--d:2" aria-current="page"><span class="ic md">M</span>UnchartedRally_0006.md</a></li>
+            <li><a href="../blog/uncharted-rally-devlog-0005.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0005.md</a></li>
+            <li><a href="../blog/dev-log-0004-uncharted-rally-2.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0004.md</a></li>
+          </ul></details></li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="statusbar">
+    <span>Ready</span>
+    <span class="right">
+      <span class="pos">Ln 1</span><span>Col 1</span><span class="hide-sm">SPC</span><span class="hide-sm">CRLF</span>
+      <span class="hide-sm">&#8593; 0</span><span>&#9095; main</span><span class="hide-sm">OliverCreese</span>
+    </span>
+  </div>
 
   <script src="../js/main.js"></script>
 </body>

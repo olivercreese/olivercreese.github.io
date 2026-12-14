@@ -1,146 +1,134 @@
-// Mobile navigation: hamburger button shows/hides the menu,
-// and tapping "Portfolio" opens its submenu on touch screens.
+// Solution Explorer: on small screens the button in the title bar
+// slides it in and out; tapping a file or outside it closes it again.
+const explorer = document.querySelector(".explorer");
+const explorerToggle = document.querySelector(".explorer-toggle");
 
-const navToggle = document.querySelector(".nav-toggle");
-const navMenu = document.querySelector(".nav-menu");
-
-navToggle.addEventListener("click", () => {
-  navMenu.classList.toggle("open");
-});
-
-const dropdown = document.querySelector(".dropdown");
-const dropdownLink = dropdown.querySelector(":scope > a");
-
-dropdownLink.addEventListener("click", (event) => {
-  // On small screens the first tap opens the submenu instead of navigating
-  if (window.matchMedia("(max-width: 820px)").matches && !dropdown.classList.contains("open")) {
-    event.preventDefault();
-    dropdown.classList.add("open");
+if (explorer && explorerToggle) {
+  function setExplorer(open) {
+    explorer.classList.toggle("open", open);
+    explorerToggle.setAttribute("aria-expanded", open);
   }
+  explorerToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setExplorer(!explorer.classList.contains("open"));
+  });
+  explorer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setExplorer(false)));
+  document.addEventListener("click", (e) => {
+    if (explorer.classList.contains("open") && !explorer.contains(e.target)) setExplorer(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setExplorer(false); });
+}
+
+// Open-file tabs: every page you visit opens as a tab, like files in an
+// IDE. The list is kept for this browser session, so tabs stay open as
+// you move between pages. Closing the tab you're on takes you to the
+// next one along (or back to README.md if it was the last).
+const tabBar = document.querySelector(".doc-tabs");
+const thisTab = tabBar && tabBar.querySelector(".doc-tab.active");
+if (tabBar && thisTab) {
+  const KEY = "openTabs";
+  const norm = (u) => { u = u.split("#")[0].split("?")[0]; return u.endsWith("/") ? u + "index.html" : u; };
+  const here = norm(location.href);
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { return []; } };
+  const save = (tabs) => { try { sessionStorage.setItem(KEY, JSON.stringify(tabs)); } catch { /* storage off: just this tab */ } };
+
+  let tabs = load();
+  if (!tabs.some((t) => t.url === here)) {
+    tabs.push({ url: here, name: thisTab.dataset.name, ic: thisTab.dataset.ic, badge: thisTab.dataset.badge });
+    save(tabs);
+  }
+
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const home = norm(document.querySelector(".sln-badge").href);
+
+  function render() {
+    tabBar.innerHTML = tabs.map((t) => {
+      const active = t.url === here;
+      return `<a class="doc-tab${active ? " active" : ""}" href="${esc(t.url)}"${active ? ' aria-current="page"' : ""}>` +
+        `<span class="ic ${esc(t.ic)}">${esc(t.badge)}</span>${esc(t.name)}` +
+        `<button type="button" class="close" data-url="${esc(t.url)}" aria-label="Close ${esc(t.name)}">&#10005;</button></a>`;
+    }).join("");
+    const current = tabBar.querySelector(".active");
+    // keep the active tab in view when the bar overflows (phones)
+    if (current) tabBar.scrollLeft = Math.max(0, current.offsetLeft + current.offsetWidth - tabBar.clientWidth);
+  }
+
+  tabBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".close");
+    if (!btn) return;
+    e.preventDefault();
+    const i = tabs.findIndex((t) => t.url === btn.dataset.url);
+    if (i === -1) return;
+    tabs.splice(i, 1);
+    save(tabs);
+    if (btn.dataset.url !== here) { render(); return; }
+    const next = tabs[i] || tabs[i - 1];
+    location.href = next ? next.url : home;
+  });
+
+  // middle-click closes a tab too
+  tabBar.addEventListener("auxclick", (e) => {
+    const tab = e.target.closest(".doc-tab");
+    if (e.button === 1 && tab) { e.preventDefault(); tab.querySelector(".close").click(); }
+  });
+
+  render();
+}
+
+// Solution Explorer search: hide files that don't match, and open
+// any folder that holds a match.
+const treeSearch = document.querySelector(".tw-search input");
+if (treeSearch) {
+  const items = Array.from(document.querySelectorAll(".tree a")).map((a) => a.closest("li"));
+  const folders = Array.from(document.querySelectorAll(".tree details"));
+  const wasOpen = folders.map((d) => d.open);
+  treeSearch.addEventListener("input", () => {
+    const q = treeSearch.value.trim().toLowerCase();
+    items.forEach((li) => { li.hidden = q !== "" && !li.textContent.toLowerCase().includes(q); });
+    folders.forEach((d, i) => {
+      const li = d.closest("li");
+      const anyShown = d.querySelector(".tree a") && Array.from(d.querySelectorAll("a")).some((a) => !a.closest("li").hidden);
+      if (li) li.hidden = q !== "" && !anyShown;
+      d.open = q === "" ? wasOpen[i] : anyShown;
+    });
+  });
+}
+
+// Line-number gutter down the left of the editor, plus the status bar
+// "Ln" that follows your scroll like an editor cursor.
+const LINE_HEIGHT = 27; // matches .gutter line-height in the CSS
+const gutter = document.querySelector(".gutter");
+if (gutter) {
+  const fill = () => {
+    const lines = Math.ceil(gutter.parentElement.offsetHeight / LINE_HEIGHT);
+    let text = "";
+    for (let i = 1; i <= lines; i++) text += i + "\n";
+    gutter.textContent = text;
+  };
+  fill();
+  window.addEventListener("load", fill);
+  window.addEventListener("resize", fill);
+}
+
+const statusPos = document.querySelector(".statusbar .pos");
+if (statusPos) {
+  const update = () => { statusPos.textContent = `Ln ${Math.floor(window.scrollY / LINE_HEIGHT) + 1}`; };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+// Homepage Output window: count the project pages and devlog posts
+// listed in the Solution Explorer, so the "build" numbers stay right.
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const folder = { projects: "/projects/", posts: "/blog/" }[el.dataset.count];
+  if (!folder) return;
+  el.textContent = Array.from(document.querySelectorAll(".tree a")).filter((a) => a.href.includes(folder)).length;
 });
 
 // Keep the footer year current automatically
 const yearSpan = document.querySelector("#year");
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
-}
-
-// ------------------------------------------------------------
-// Homepage game shelf: give each cartridge some thickness by
-// stacking thin shell-coloured layers behind its face, and tilt
-// it towards the pointer while hovered.
-// ------------------------------------------------------------
-const CART_LAYERS = 9;
-const canTilt = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
-
-document.querySelectorAll(".cart-slot").forEach((slot) => {
-  const tilt = slot.querySelector(".cart-tilt");
-  const face = tilt.querySelector(".cart-face");
-
-  // deepest layer first, so the face ends up on top
-  for (let z = CART_LAYERS; z >= 1; z--) {
-    const layer = document.createElement("div");
-    layer.className = "cart-layer";
-    layer.style.setProperty("--z", z);
-    tilt.insertBefore(layer, face);
-  }
-
-  if (!canTilt) return;
-
-  slot.addEventListener("pointermove", (e) => {
-    const r = tilt.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    slot.classList.add("is-tilting");
-    tilt.style.setProperty("--ry", `${x * 34}deg`);
-    tilt.style.setProperty("--rx", `${-y * 22}deg`);
-  });
-  slot.addEventListener("pointerleave", () => {
-    slot.classList.remove("is-tilting");
-    tilt.style.removeProperty("--ry");
-    tilt.style.removeProperty("--rx");
-  });
-});
-
-// ------------------------------------------------------------
-// Homepage skills: the Skills button "runs" a file manager on the
-// CRT screen, clearing everything but the logo. Pick a file on the
-// left (click, or the arrow keys) to show it on the right; Back or
-// Esc brings the intro back.
-// ------------------------------------------------------------
-const skillsTerm = document.querySelector(".skills-term");
-if (skillsTerm) {
-  const screen = skillsTerm.closest(".crt-screen");
-  const skillsBtn = document.querySelector('.term-btn[aria-controls="skills"]');
-  const fileBtns = Array.from(skillsTerm.querySelectorAll(".pane-list button"));
-  const files = Array.from(skillsTerm.querySelectorAll(".skill-file"));
-
-  function selectSkill(index) {
-    fileBtns.forEach((btn, i) => btn.setAttribute("aria-pressed", i === index));
-    files.forEach((file) => { file.hidden = file.dataset.skill !== fileBtns[index].dataset.skill; });
-  }
-
-  function setOpen(open) {
-    skillsTerm.hidden = !open;
-    screen.classList.toggle("show-skills", open);
-    skillsBtn.setAttribute("aria-expanded", open);
-    if (open) {
-      screen.classList.add("booted");
-      fileBtns[0].focus({ preventScroll: true });
-    }
-    // the screen changes height, so bring its top back into view
-    // (clear of the sticky header) if we've scrolled past it
-    const top = screen.getBoundingClientRect().top - 90;
-    if (top < 0) window.scrollBy({ top, behavior: "smooth" });
-  }
-
-  // closed until asked for (without JS it simply shows everything)
-  selectSkill(0);
-  skillsTerm.hidden = true;
-
-  skillsBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    setOpen(skillsTerm.hidden);
-  });
-
-  fileBtns.forEach((btn, i) => btn.addEventListener("click", () => selectSkill(i)));
-
-  skillsTerm.addEventListener("keydown", (e) => {
-    const current = fileBtns.indexOf(document.activeElement);
-    if (e.key === "Escape") {
-      setOpen(false);
-      skillsBtn.focus({ preventScroll: true });
-    } else if (current !== -1 && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      e.preventDefault();
-      const next = (current + (e.key === "ArrowDown" ? 1 : -1) + fileBtns.length) % fileBtns.length;
-      fileBtns[next].focus();
-      selectSkill(next);
-    }
-  });
-
-  skillsTerm.querySelector(".skills-exit").addEventListener("click", () => {
-    setOpen(false);
-    skillsBtn.focus({ preventScroll: true });
-  });
-
-  // the nav's Skills link (and arriving from another page via
-  // index.html#skills) opens the skills on the screen
-  function openFromLink() {
-    setOpen(true);
-    const top = screen.getBoundingClientRect().top - 90;
-    window.scrollBy({ top, behavior: "smooth" });
-  }
-
-  document.querySelectorAll('.nav-menu a[href$="#skills"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      navMenu.classList.remove("open");
-      history.replaceState(null, "", "#skills");
-      openFromLink();
-    });
-  });
-
-  if (location.hash === "#skills") openFromLink();
 }
 
 // ------------------------------------------------------------

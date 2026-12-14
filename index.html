@@ -3,187 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oliver Creese | Game Programmer</title>
-  <meta name="description" content="Portfolio of Oliver Creese, a game programmer building games from the ground up in Unreal Engine, Unity and C++." />
+  <title>Oliver Creese | C++ Engine &amp; Simulation Programmer</title>
+  <meta name="description" content="Portfolio of Oliver Creese, a C++ engine and simulation programmer working on game engines, graphics, physics and procedural generation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cascadia+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="ide">
 
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="brand" href="index.html">OLIVER CREESE</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu">
-        <li><a href="index.html">Home</a></li>
-        <li class="dropdown">
-          <a href="index.html#projects">Portfolio &#9662;</a>
-          <ul class="dropdown-menu">
-            <li><a href="projects/uncharted-rally.html">Uncharted Rally</a></li>
-            <li><a href="projects/ollie-engine.html">OllieEngine</a></li>
-            <li><a href="projects/spitting-fax.html">Spitting Fax</a></li>
-            <li><a href="projects/knights-resurrection.html">Knights Resurrection</a></li>
-            <li><a href="projects/echoes-of-salvation.html">Echoes Of Salvation</a></li>
-          </ul>
-        </li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="#contact">Contact</a></li>
+  <header class="vs-top">
+    <div class="menubar">
+      <span class="logo" aria-hidden="true">OC</span>
+      <ul class="menus">
+        <li><a href="index.html">File</a></li>
+        <li class="opt"><span>Edit</span></li>
+        <li><a href="blog.html">View</a></li>
+        <li><a href="https://github.com/olivercreese" target="_blank" rel="noopener">Git</a></li>
+        <li><a href="index.html#projects">Project</a></li>
+        <li class="opt"><span>Build</span></li>
+        <li class="opt"><span>Debug</span></li>
+        <li class="opt"><span>Test</span></li>
+        <li class="opt"><span>Analyze</span></li>
+        <li><a href="skills.html">Tools</a></li>
+        <li class="opt"><span>Extensions</span></li>
+        <li class="opt"><span>Window</span></li>
+        <li><a href="contact.html">Help</a></li>
       </ul>
-    </nav>
+      <span class="vs-search" aria-hidden="true">Search (Ctrl+Q)</span>
+      <a class="sln-badge" href="index.html">OliverCreese</a>
+      <button class="explorer-toggle" aria-label="Solution Explorer" aria-controls="explorer" aria-expanded="false">&#9776;</button>
+    </div>
+    <div class="toolbar">
+      <span class="grip" aria-hidden="true"></span>
+      <span class="tb" aria-hidden="true">&#9664;</span><span class="tb" aria-hidden="true">&#9654;</span>
+      <span class="sep opt" aria-hidden="true"></span>
+      <span class="combo opt" aria-hidden="true">Release</span>
+      <span class="combo opt" aria-hidden="true">x64</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="start" href="https://github.com/olivercreese" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
   </header>
+
+  <div class="workbench">
+    <div class="editor">
+      <div class="doc-tabs" role="tablist" aria-label="Open files"><span class="doc-tab active" data-ic="md" data-badge="M" data-name="README.md"><span class="ic md">M</span>README.md</span></div>
+      <p class="navbar"><span><i class="ico p"></i>OliverCreese</span><span><i class="ico s"></i>(Global Scope)</span><span><i class="ico m"></i>README</span></p>
+      <div class="code-area">
+        <div class="gutter" aria-hidden="true"></div>
 
   <main>
 
-    <!-- ============ Hero ============ -->
-    <!-- An old-school computer: CRT monitor, stand and keyboard. Each element
-         on the screen with style="--i:N" appears in that order as it boots. -->
-    <section class="hero">
-      <div class="container">
-        <div class="setup">
-          <div class="crt">
-            <div class="crt-screen">
-              <ul class="boot" aria-hidden="true">
-                <li class="boot-line" style="--i:0">OC-BIOS v4.2  (C) Creese Systems</li>
-                <li class="boot-line" style="--i:1">Memory test ............ 640K <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:2">Loading UNREAL.SYS ..... <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:3">Loading UNITY.SYS ...... <span class="ok">OK</span></li>
-                <li class="boot-line" style="--i:4">Mounting /engine ....... <span class="ok">OK</span></li>
-              </ul>
-
-<pre class="ascii-logo wide boot-line" style="--i:5" aria-hidden="true">   ____  __    _____    ____________     __________  _________________ ______
-  / __ \/ /   /  _/ |  / / ____/ __ \   / ____/ __ \/ ____/ ____/ ___// ____/
- / / / / /    / / | | / / __/ / /_/ /  / /   / /_/ / __/ / __/  \__ \/ __/
-/ /_/ / /____/ /  | |/ / /___/ _, _/  / /___/ _, _/ /___/ /___ ___/ / /___
-\____/_____/___/  |___/_____/_/ |_|   \____/_/ |_/_____/_____//____/_____/</pre>
-<pre class="ascii-logo narrow boot-line" style="--i:5" aria-hidden="true">   ____  __    _____    ____________
-  / __ \/ /   /  _/ |  / / ____/ __ \
- / / / / /    / / | | / / __/ / /_/ /
-/ /_/ / /____/ /  | |/ / /___/ _, _/
-\____/_____/___/  |___/_____/_/ |_|
-   __________  _________________ ______
-  / ____/ __ \/ ____/ ____/ ___// ____/
- / /   / /_/ / __/ / __/  \__ \/ __/
-/ /___/ _, _/ /___/ /___ ___/ / /___
-\____/_/ |_/_____/_____//____/_____/</pre>
-
-              <p class="eyebrow boot-line" style="--i:6">Game Programmer</p>
-              <h1 class="boot-line" style="--i:7"><span class="sr-only">Oliver Creese: </span>Building games from the ground up.</h1>
-              <p class="tagline boot-line" style="--i:8">
-                I write the code that makes games tick, from the way a car bites
-                into gravel to the engine systems running underneath. I love finding
-                creative solutions to awkward problems and sweating the small details
-                players feel but never notice.
-              </p>
-              <p class="prompt boot-line" style="--i:9" aria-hidden="true">C:\OLIVER&gt; run portfolio.exe <span class="cursor"></span></p>
-              <div class="hero-actions boot-line" style="--i:10">
-                <a class="term-btn primary" href="#skills" aria-controls="skills" aria-expanded="false">Skills</a>
-                <a class="term-btn" href="#projects">View my work</a>
-                <a class="term-btn" href="#contact">Get in touch</a>
-              </div>
-              <!-- Skills: a file manager that "runs" on the screen when the Skills
-                   button is pressed. To add a skill, add a button to the list and a
-                   matching .skill-file (same data-skill name) to the view. -->
-              <div class="skills-term" id="skills">
-                <p class="prompt" style="--j:0"><span class="dim">C:\OLIVER&gt;</span> cd skills</p>
-                <div class="panes" style="--j:1">
-                  <div class="pane-list">
-                    <p class="pane-title">C:\OLIVER\SKILLS</p>
-                    <ul>
-                      <li><button type="button" data-skill="unreal" aria-controls="skill-view"><span>UNREAL</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="unity" aria-controls="skill-view"><span>UNITY</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="cpp" aria-controls="skill-view"><span>CPP</span><span class="ext">SYS</span></button></li>
-                      <li><button type="button" data-skill="opengl" aria-controls="skill-view"><span>OPENGL</span><span class="ext">DLL</span></button></li>
-                      <li><button type="button" data-skill="maya" aria-controls="skill-view"><span>MAYA</span><span class="ext">EXE</span></button></li>
-                      <li><button type="button" data-skill="git" aria-controls="skill-view"><span>GIT</span><span class="ext">BAT</span></button></li>
-                    </ul>
-                  </div>
-                  <div class="pane-view" id="skill-view" aria-live="polite">
-                    <div class="skill-file" data-skill="unreal">
-                      <p class="cmd" aria-hidden="true">&gt; type UNREAL.EXE</p>
-                      <h3>Unreal Engine 5</h3>
-                      <p class="type">ENGINE</p>
-                      <ul>
-                        <li>Combat &amp; upgrade systems with input-based targeting</li>
-                        <li>Procedural terrain using mesh chunking</li>
-                        <li>Anim Blueprints &amp; procedural weapon recoil</li>
-                        <li>Decoupled code: delegates, interfaces, inheritance</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="unity">
-                      <p class="cmd" aria-hidden="true">&gt; type UNITY.EXE</p>
-                      <h3>Unity &amp; C#</h3>
-                      <p class="type">ENGINE</p>
-                      <ul>
-                        <li>Game jam winner, published on Steam</li>
-                        <li>Multiplayer with Netcode for GameObjects</li>
-                        <li>Replicated active ragdoll physics</li>
-                        <li>NavMesh AI driven by state machines</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="cpp">
-                      <p class="cmd" aria-hidden="true">&gt; type CPP.SYS</p>
-                      <h3>C++ &amp; OOP</h3>
-                      <p class="type">LANGUAGE</p>
-                      <ul>
-                        <li>Building <a href="projects/ollie-engine.html">OllieEngine</a>, my own C++ game engine</li>
-                        <li>Scene graph &amp; component system without RTTI</li>
-                        <li>Gameplay systems in Unreal C++</li>
-                        <li>Physics, pathfinding &amp; animation in in-house engines</li>
-                        <li>Smart pointers &amp; multithreaded chunk loading</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="opengl">
-                      <p class="cmd" aria-hidden="true">&gt; type OPENGL.DLL</p>
-                      <h3>OpenGL</h3>
-                      <p class="type">GRAPHICS</p>
-                      <ul>
-                        <li>OpenGL 3.3 renderer for <a href="projects/ollie-engine.html">OllieEngine</a></li>
-                        <li>Render queue, materials &amp; data-driven meshes</li>
-                        <li>Custom shaders &amp; the graphics pipeline</li>
-                        <li>Heightmap terrain tessellation</li>
-                        <li>Shadow mapping, water &amp; reflections</li>
-                        <li>Particle-based layered clouds</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="maya">
-                      <p class="cmd" aria-hidden="true">&gt; type MAYA.EXE</p>
-                      <h3>Autodesk Maya</h3>
-                      <p class="type">3D ART</p>
-                      <ul>
-                        <li>Game-ready modelling &amp; UV unwrapping</li>
-                        <li>Basic rigging</li>
-                        <li>Exporting animation to Unreal &amp; Unity</li>
-                      </ul>
-                    </div>
-                    <div class="skill-file" data-skill="git">
-                      <p class="cmd" aria-hidden="true">&gt; type GIT.BAT</p>
-                      <h3>Git</h3>
-                      <p class="type">TOOLS</p>
-                      <ul>
-                        <li>Version control on every project</li>
-                        <li>Branching workflows in team projects</li>
-                        <li>Repositories hosted on GitHub</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <p class="pane-keys" style="--j:2"><span><b>&uarr;&darr;</b> select</span><span><b>Esc</b> back</span><span>6 file(s)</span></p>
-                <button type="button" class="term-btn skills-exit" style="--j:3">Back</button>
-              </div>
-            </div>
-            <div class="crt-bezel">
-              <span class="badge">OC-1986</span>
-              <span class="power">Power <span class="led"></span></span>
-            </div>
+    <!-- ============ README (hero) ============ -->
+    <!-- The Output window "builds" this site. Lines appear one after another;
+         style="--i:N" sets the order. The page and post counts are filled in by
+         main.js from the Solution Explorer, so they stay right on their own. -->
+    <section class="readme" id="top">
+      <div class="container readme-grid">
+        <div>
+          <p class="who">C++ Engine &amp; Simulation Programmer</p>
+          <h1>Oliver Creese</h1>
+          <p class="lede">
+            I like game engines, graphics, physics and procedural generation.
+            Right now I'm building my own engine in C++ and OpenGL.
+          </p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#projects">View my work</a>
+            <a class="btn btn-ghost" href="skills.html">Open Skills.h</a>
+            <a class="btn btn-ghost" href="contact.html">Open Contact.h</a>
           </div>
-          <div class="crt-neck"></div>
-          <div class="crt-base"></div>
-          <div class="keyboard"><div class="keys"></div></div>
+        </div>
+
+        <div class="output" aria-hidden="true">
+          <p class="tw-title"><span>Output</span><span class="icons">&#9662; &#9633; &#10005;</span></p>
+          <p class="output-from">Show output from: <span class="combo">Build</span></p>
+          <ol>
+            <li style="--i:0">Build started...</li>
+            <li style="--i:1">1&gt;------ Build started: Project: OliverCreese, Configuration: Release ------</li>
+            <li style="--i:2">1&gt;README.md -&gt; index.html</li>
+            <li style="--i:3">1&gt;Skills.h -&gt; skills.html</li>
+            <li style="--i:4">1&gt;Contact.h -&gt; contact.html</li>
+            <li style="--i:5">1&gt;Projects -&gt; <span data-count="projects">5</span> pages</li>
+            <li style="--i:6">1&gt;DevLogs -&gt; <span data-count="posts">7</span> posts</li>
+            <li style="--i:7">1&gt;style.css, main.js</li>
+            <li style="--i:8">1&gt;OliverCreese -&gt; <span class="ok">olivercreese.github.io</span></li>
+            <li style="--i:9"><span class="ok">========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========</span></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -193,6 +98,7 @@
          matching card below: date, title, teaser and link. -->
     <section id="news" class="news">
       <div class="container">
+        <p class="file-label"><span class="ic md">M</span>CHANGELOG.md</p>
         <h2 class="section-title">Latest News</h2>
         <p class="section-intro">What I've been working on most recently.</p>
 
@@ -228,182 +134,63 @@
     <!-- ============ Projects ============ -->
     <section id="projects">
       <div class="container">
-        <h2 class="section-title">Portfolio</h2>
-        <p class="section-intro">Pick a cartridge. Each one is a project I've designed and programmed.</p>
+        <p class="file-label"><span class="ic dir sol"></span>Projects</p>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-intro">My own game engine, built from scratch in C++ and OpenGL.</p>
 
-        <!-- ============================================================
-             ADDING A NEW PROJECT? Create its page first (copy
-             projects/_template.html), then paste a cartridge like this
-             into the shelf. --shell is the cartridge's plastic colour
-             (pick a darkish one so the label stands out). The shelf
-             wraps onto a new row by itself when it fills up.
-
-        <a class="cart-slot" href="projects/my-new-game.html" style="--shell: #2f5a40">
-          <div class="cart" aria-hidden="true">
-            <div class="cart-tilt">
-              <div class="cart-face">
-                <span class="cart-emboss">OC GAME PAK</span>
-                <div class="cart-label">
-                  <div class="cart-label-top">My New Game</div>
-                  <img src="assets/images/my-game-hero.jpg" alt="Describe the screenshot" />
-                </div>
-                <span class="cart-arrow">&#9650;</span>
-                <span class="cart-grip"></span>
-              </div>
-            </div>
-          </div>
-          <div class="shelf-plank"></div>
-          <div class="cart-info">
-            <h3>My New Game</h3>
-            <p class="cart-sub">One-line genre description</p>
-            <ul class="cart-tags"><li>Unreal Engine</li><li>Your Role</li></ul>
-          </div>
-        </a>
-
-             Don't forget to also add the project to the Portfolio
-             dropdown menu at the top of every page.
-             ============================================================ -->
-
-        <div class="game-shelf">
-
-          <a class="cart-slot" href="projects/uncharted-rally.html" style="--shell: #2f5a40">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Uncharted Rally</div>
-                    <img src="assets/images/projects/uncharted-rally/InGame.png" alt="Procedurally generated rally stage in Uncharted Rally" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Uncharted Rally</h3>
-              <p class="cart-sub">Procedurally Generated Rally Game</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Solo Developer</li><li>In Development</li></ul>
-            </div>
-          </a>
-
-          <a class="cart-slot" href="projects/ollie-engine.html" style="--shell: #7a4a1c">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">OllieEngine</div>
-                    <img src="assets/images/projects/ollie-engine/ollie-engine-logo.jpg" alt="The OllieEngine logo" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
+        <!-- ADDING A PROJECT? Create its page first (copy projects/_template.html),
+             copy a .project-card below, and add it to the Solution Explorer on every page. -->
+        <div class="project-grid">
+          <a class="project-card wide" href="projects/ollie-engine.html">
+            <img class="contain" src="assets/images/projects/ollie-engine/ollie-engine-logo.jpg" alt="The OllieEngine logo" />
+            <div class="body">
+              <span class="fname"><span class="ic cpp">++</span>OllieEngine</span>
               <h3>OllieEngine</h3>
-              <p class="cart-sub">Custom C++ Game Engine</p>
-              <ul class="cart-tags"><li>C++</li><li>OpenGL</li><li>Solo Developer</li><li>In Development</li></ul>
+              <p>A game engine from scratch: OpenGL renderer, scene graph and components, glTF assets, animation and Bullet physics.</p>
+              <ul class="tags"><li>C++17</li><li>OpenGL 3.3</li><li>Bullet</li><li>In development</li></ul>
             </div>
           </a>
-
-          <a class="cart-slot" href="projects/knights-resurrection.html" style="--shell: #5e3232">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Knights Resurrection</div>
-                    <img src="assets/images/projects/knights-resurrection/MianCharacterClose.png" alt="The main character Iraemyr in Knights Resurrection" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Knights Resurrection</h3>
-              <p class="cart-sub">Open World Fantasy RPG</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Combat Designer</li><li>Gameplay Programmer</li></ul>
-            </div>
-          </a>
-
-          <a class="cart-slot" href="projects/spitting-fax.html" style="--shell: #463a66">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Spitting Fax</div>
-                    <img src="assets/images/projects/spitting-fax/Lobby.png" alt="Spitting Fax multiplayer lobby screen" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Spitting Fax</h3>
-              <p class="cart-sub">Physics-Based Party Game</p>
-              <ul class="cart-tags"><li>Unity</li><li>Physics Programmer</li><li>Multiplayer</li></ul>
-            </div>
-          </a>
-
-          <a class="cart-slot" href="projects/echoes-of-salvation.html" style="--shell: #2d4a63">
-            <div class="cart" aria-hidden="true">
-              <div class="cart-tilt">
-                <div class="cart-face">
-                  <span class="cart-emboss">OC GAME PAK</span>
-                  <div class="cart-label">
-                    <div class="cart-label-top">Echoes Of Salvation</div>
-                    <img src="assets/images/projects/echoes-of-salvation/echoes-poster.jpg" alt="Echoes Of Salvation poster of a robot holding a weapon" />
-                  </div>
-                  <span class="cart-arrow">&#9650;</span>
-                  <span class="cart-grip"></span>
-                </div>
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-            <div class="cart-info">
-              <h3>Echoes Of Salvation</h3>
-              <p class="cart-sub">First Person Arena Shooter</p>
-              <ul class="cart-tags"><li>Unreal Engine</li><li>Lead Programmer</li><li>Combat Designer</li></ul>
-            </div>
-          </a>
-
         </div>
-      </div>
-    </section>
 
-    <!-- ============ Contact ============ -->
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="section-intro">
-          Want to talk about a project, a role, or just games? Reach me through any
-          of these.
-        </p>
-
-        <div class="contact-grid">
-          <a class="contact-card" href="mailto:olicreese@gmail.com">
-            <div class="email-icon">&#9993;</div>
-            <h3>Email Me</h3>
-            <p>olicreese@gmail.com</p>
+        <p class="file-label strip-title"><span class="ic dir sol"></span>Game Projects</p>
+        <h2 class="section-title">Game Projects</h2>
+        <p class="section-intro">Games I've built, solo and in teams.</p>
+        <div class="project-grid games">
+          <a class="project-card" href="projects/uncharted-rally.html">
+            <img src="assets/images/projects/uncharted-rally/InGame.png" alt="Procedurally generated rally stage in Uncharted Rally" />
+            <div class="body">
+              <span class="fname"><span class="ic cpp">++</span>UnchartedRally</span>
+              <h3>Uncharted Rally</h3>
+              <p>A procedurally generated rally game: every stage, surface and track is new, with per-wheel handling and AI drivers.</p>
+              <ul class="tags"><li>Unreal C++</li><li>Solo</li><li>Dissertation</li></ul>
+            </div>
           </a>
-          <a class="contact-card" href="https://github.com/olivercreese" target="_blank" rel="noopener">
-            <img src="assets/images/github-logo.png" alt="GitHub logo" />
-            <h3>Check out my GitHub!</h3>
-            <p>github.com/olivercreese</p>
+          <a class="project-card" href="projects/spitting-fax.html">
+            <img src="assets/images/projects/spitting-fax/Lobby.png" alt="Spitting Fax multiplayer lobby screen" />
+            <div class="body">
+              <span class="fname"><span class="ic cs">C#</span>SpittingFax</span>
+              <h3>Spitting Fax</h3>
+              <p>A physics-based multiplayer party game with a fully replicated active ragdoll.</p>
+              <ul class="tags"><li>Unity</li><li>Physics Programmer</li><li>Multiplayer</li></ul>
+            </div>
           </a>
-          <a class="contact-card" href="https://uk.linkedin.com/in/oliver-creese-88675a2ab" target="_blank" rel="noopener">
-            <img src="assets/images/linkedin-logo.png" alt="LinkedIn logo" />
-            <h3>Let's connect!</h3>
-            <p>LinkedIn — Oliver Creese</p>
+          <a class="project-card" href="projects/knights-resurrection.html">
+            <img src="assets/images/projects/knights-resurrection/MianCharacterClose.png" alt="The main character Iraemyr in Knights Resurrection" />
+            <div class="body">
+              <span class="fname"><span class="ic cpp">++</span>KnightsResurrection</span>
+              <h3>Knights Resurrection</h3>
+              <p>An open world fantasy RPG where I built the combat and upgrade systems.</p>
+              <ul class="tags"><li>Unreal Engine</li><li>Combat Designer</li><li>Gameplay Programmer</li></ul>
+            </div>
+          </a>
+          <a class="project-card" href="projects/echoes-of-salvation.html">
+            <img src="assets/images/projects/echoes-of-salvation/echoes-poster.jpg" alt="Echoes Of Salvation poster of a robot holding a weapon" />
+            <div class="body">
+              <span class="fname"><span class="ic cpp">++</span>EchoesOfSalvation</span>
+              <h3>Echoes Of Salvation</h3>
+              <p>A first person arena shooter where I was lead programmer.</p>
+              <ul class="tags"><li>Unreal Engine</li><li>Lead Programmer</li><li>Combat Designer</li></ul>
+            </div>
           </a>
         </div>
       </div>
@@ -421,6 +208,54 @@
       </div>
     </div>
   </footer>
+
+      </div>
+    </div>
+    <aside class="explorer" id="explorer" aria-label="Solution Explorer">
+      <p class="tw-title"><span>Solution Explorer</span><span class="icons" aria-hidden="true">&#9662; &#9633; &#10005;</span></p>
+      <p class="tw-tools" aria-hidden="true"><span>&#9664;</span><span>&#9654;</span><span>&#8962;</span><span>&#8635;</span><span>&#9783;</span></p>
+      <p class="tw-search"><input type="search" placeholder="Search Solution Explorer (Ctrl+;)" aria-label="Search pages" /></p>
+      <nav class="tree">
+        <details open>
+          <summary style="--d:0"><span class="ic sln">SL</span>Solution 'OliverCreese' (5 of 5 projects)</summary>
+          <ul>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Solution Items</summary><ul>
+            <li><a href="index.html" style="--d:2" aria-current="page"><span class="ic md">M</span>README.md</a></li>
+            <li><a href="skills.html" style="--d:2"><span class="ic h">h</span>Skills.h</a></li>
+            <li><a href="contact.html" style="--d:2"><span class="ic h">h</span>Contact.h</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Projects</summary><ul>
+            <li><a href="projects/ollie-engine.html" style="--d:2" class="startup"><span class="ic cpp">++</span>OllieEngine</a></li>
+          </ul></details></li>
+          <li><details open><summary style="--d:1"><span class="ic dir sol"></span>Game Projects</summary><ul>
+            <li><a href="projects/uncharted-rally.html" style="--d:2"><span class="ic cpp">++</span>UnchartedRally</a></li>
+            <li><a href="projects/spitting-fax.html" style="--d:2"><span class="ic cs">C#</span>SpittingFax</a></li>
+            <li><a href="projects/knights-resurrection.html" style="--d:2"><span class="ic cpp">++</span>KnightsResurrection</a></li>
+            <li><a href="projects/echoes-of-salvation.html" style="--d:2"><span class="ic cpp">++</span>EchoesOfSalvation</a></li>
+          </ul></details></li>
+          <li><details><summary style="--d:1"><span class="ic dir sol"></span>DevLogs</summary><ul>
+            <li><a href="blog.html" style="--d:2"><span class="ic md">M</span>index.md</a></li>
+            <li><a href="blog/ollie-engine-002.html" style="--d:2"><span class="ic md">M</span>OllieEngine_002.md</a></li>
+            <li><a href="blog/ollie-engine-001.html" style="--d:2"><span class="ic md">M</span>OllieEngine_001.md</a></li>
+            <li><a href="blog/uncharted-rally-008.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_008.md</a></li>
+            <li><a href="blog/uncharted-rally-007.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_007.md</a></li>
+            <li><a href="blog/uncharted-rally-0006.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0006.md</a></li>
+            <li><a href="blog/uncharted-rally-devlog-0005.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0005.md</a></li>
+            <li><a href="blog/dev-log-0004-uncharted-rally-2.html" style="--d:2"><span class="ic md">M</span>UnchartedRally_0004.md</a></li>
+          </ul></details></li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="statusbar">
+    <span>Ready</span>
+    <span class="right">
+      <span class="pos">Ln 1</span><span>Col 1</span><span class="hide-sm">SPC</span><span class="hide-sm">CRLF</span>
+      <span class="hide-sm">&#8593; 0</span><span>&#9095; main</span><span class="hide-sm">OliverCreese</span>
+    </span>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
