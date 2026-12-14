@@ -1221,3 +1221,4 @@ a.doc-tab.active:hover { background: var(--select); }
 @media (max-width: 400px) { .skill-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .loop-steps + .arch-grid { margin-top: 2rem; }
+.skill-card img.on-dark { background: #3f3f46; }
